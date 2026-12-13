@@ -12,6 +12,9 @@ image: /images/projects/hotel-sur.webp
 repo: https://github.com/danilopgon/hotel-sur-2025
 demo: https://hotelsur.es
 title: { 'es': 'Dar movimiento a una portada de disco', 'en': 'Putting a record sleeve in motion' }
+teaser:
+  es: 'Cómo animé la portada de mi banda sin mover el horizonte.'
+  en: 'How I animated my band’s homepage while keeping the horizon still.'
 summary:
   {
     'es': 'La web de mi banda tenía que conservar su composición incluso con el movimiento desactivado.',

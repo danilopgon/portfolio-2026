@@ -13,6 +13,7 @@ describe('case publication', () => {
     for (const patch of [
       { slug: '../work' },
       { summary: { es: 'x' } },
+      { teaser: { es: 'x' } },
       { status: undefined },
       { public: 'false' },
       { sources: [] },

@@ -15,6 +15,9 @@ title:
     'es': 'Una guía para cuando se acaba la cobertura',
     'en': 'A travel guide for when the signal drops',
   }
+teaser:
+  es: 'Abre la guía de viaje una vez con conexión y podrás consultarla sin cobertura.'
+  en: 'Open the travel guide once online and you can use it offline.'
 summary:
   {
     'es': 'Pasé de una guía para un solo viaje a una aplicación que separa los planes y funciona sin red tras la primera visita.',

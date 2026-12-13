@@ -39,6 +39,9 @@ sources:
 title:
   es: '¿Hasta cuándo sirve la última previsión de AEMET?'
   en: 'How long can we trust the last forecast from AEMET?'
+teaser:
+  es: 'Si falla AEMET, ¿hasta cuándo sirve la última previsión?'
+  en: 'How long can you rely on the last forecast if the weather service goes down?'
 summary:
   es: 'Si falla una actualización, la API conserva la última previsión válida y avisa cuando cumple 30 horas.'
   en: 'If an update fails, the API keeps the last valid forecast and flags it once it reaches 30 hours.'

@@ -14,7 +14,9 @@ Stack: Next.js 16 · TypeScript · Tailwind CSS · GSAP · WebGL (shader propio,
 
 Cada ficha en [content/work](content/work) contiene frontmatter y dos bloques, `# es` y `# en`. Usa encabezados de nivel dos y párrafos planos. El catálogo valida metadatos, fuentes HTTPS, portada y capítulos. `public` controla la publicación y `featured` el destaque. La portada, las rutas estáticas, career.md, llms.txt y sitemap comparten catálogo. Los archivos del repositorio y public son visibles incluso si la ficha es un borrador.
 
-Guarda una captura limpia en `public/images/projects/`, preferiblemente WebP a 1440 × 810 o en vertical para apps móviles. Actualiza `image`, `width`, `height` y el pie bilingüe. El componente Capture usa la misma imagen para el fondo desenfocado y la pantalla con sombra y marco. Evita capturar el navegador o aplicar un segundo marco. Etiqueta los datos ficticios. Las cuatro imágenes heredadas se recortaron de los mockups disponibles.
+En ambos idiomas, escribe una frase breve en `teaser` para el mosaico y reserva `summary` para el resumen del caso y la trayectoria. La tarjeta debe explicar qué decisión o problema encontrará el lector al abrirla.
+
+Guarda una captura limpia en `public/images/projects/`, preferiblemente WebP a 1440 × 810 o en vertical para apps móviles. Actualiza `image`, `width`, `height` y el pie bilingüe. El mosaico muestra un recorte y el detalle conserva la captura completa sobre un fondo desenfocado. Evita capturar el navegador o aplicar un segundo marco. Etiqueta los datos ficticios. Las cuatro imágenes heredadas se recortaron de los mockups disponibles.
 
 ## Arrancar
 

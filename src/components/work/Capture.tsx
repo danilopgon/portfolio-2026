@@ -6,10 +6,10 @@ import styles from './Capture.module.css'
 type Props = Pick<ProjectCard, 'image' | 'width' | 'height'> & { detail?: boolean }
 
 export default function Capture({ image, width, height, detail }: Props) {
-  const sizes = detail ? '(max-width: 768px) 96vw, 78vw' : '(max-width: 767px) 90vw, 48vw'
+  const sizes = detail ? '(max-width: 768px) 96vw, 78vw' : '(max-width: 680px) 84vw, 42vw'
   return (
     <div className={styles.plate} data-detail={detail} data-portrait={height > width}>
-      <Image src={image} alt="" fill sizes={sizes} className={styles.wash} />
+      {detail && <Image src={image} alt="" fill sizes={sizes} className={styles.wash} />}
       <div className={styles.screen}>
         <Image
           src={image}

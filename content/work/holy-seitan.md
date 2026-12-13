@@ -36,6 +36,9 @@ sources:
 title:
   es: '¿Qué va a cambiar el agente en la receta?'
   en: 'What will the agent change in the recipe?'
+teaser:
+  es: 'Cómo revisar los cambios que propone la IA antes de guardar una receta.'
+  en: 'How to review AI edits before saving a recipe.'
 summary:
   es: 'Un recetario vegano donde puedes revisar los cambios del agente antes de guardar y recuperar versiones anteriores.'
   en: 'A vegan cookbook where you can review an agent’s edits before saving and restore earlier versions.'

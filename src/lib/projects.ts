@@ -24,6 +24,7 @@ const project = z
     demo: url.optional(),
     sources: z.array(localized.extend({ url })).min(1),
     title: localized,
+    teaser: localized,
     summary: localized,
     role: localized,
     status: localized,
@@ -83,19 +84,15 @@ export function selectPublished(items: Project[]) {
     .sort((a, b) => a.order - b.order)
 }
 export function projectCards() {
-  return publishedProjects().map(
-    ({ slug, name, featured, summary, status, image, width, height, stack }) => ({
-      slug,
-      name,
-      featured,
-      summary,
-      status,
-      image,
-      width,
-      height,
-      stack,
-    })
-  )
+  return publishedProjects().map(({ slug, name, featured, teaser, image, width, height }) => ({
+    slug,
+    name,
+    featured,
+    teaser,
+    image,
+    width,
+    height,
+  }))
 }
 export type ProjectCard = ReturnType<typeof projectCards>[number]
 type Project = z.infer<typeof project>

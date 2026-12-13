@@ -44,6 +44,9 @@ sources:
 title:
   es: '¿Cómo encajar un pedido en hojas de 58 × 100 cm?'
   en: 'How do you fit an order onto 58 × 100 cm sheets?'
+teaser:
+  es: 'Cómo encajar los diseños de un pedido en planchas de 58 × 100 cm sin invadir el margen de impresión.'
+  en: 'How to fit an order’s designs onto 58 × 100 cm sheets while keeping the print margins clear.'
 summary:
   es: 'Una herramienta de escritorio para distribuir diseños de impresión DTF y exportar cada hoja a 300 ppp.'
   en: 'A desktop tool that arranges designs for direct-to-film printing and exports each sheet at 300 dpi.'

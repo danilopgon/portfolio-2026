@@ -16,6 +16,9 @@ title:
     'es': '¿Quién decide qué ocurrió en la partida?',
     'en': 'Who decides what happened in the game?',
   }
+teaser:
+  es: 'La IA propone recuerdos. Quien dirige la partida decide cuáles pasan a la historia.'
+  en: 'AI suggests memories. The Dungeon Master decides which ones become part of the story.'
 summary:
   {
     'es': 'La IA propone recuerdos. Quien dirige la campaña decide cuáles pasan a la historia.',

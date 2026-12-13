@@ -2,6 +2,14 @@
 
 Decisión previa a #22 sobre a780e99. [Matriz de destacados](featured.md) y [contraste de secundarios](secondary.md). Publicar DTFetris, Holy Seitan, Gachas, Lazy Lands, Hotel Sur y la guía multiviaje tras verificar su captura segura. Lorekeeper ya ha pasado 05A pero sigue en desarrollo, queda en la trayectoria. Por decisión posterior del titular, El Rincón se reserva al estudio. Descartada la promesa de actualización trihoraria de AEMET y corregido el límite estricto de 48 horas.
 
+## Selección final · mosaico B
+
+[Escritorio](mosaic-1440.webp) · [Tablet](mosaic-768.webp) · [Móvil](mosaic-390.webp)
+
+Tras comparar dos variantes bento, Dani eligió la B. Las seis tarjetas muestran el producto. DTFetris ocupa la mitad de la primera fila en escritorio y abre el mosaico a ancho completo en móvil. Cada ficha tiene una frase breve en español e inglés. La sección sigue después de Cómo trabajo. Comprobamos enlaces por teclado y desbordamiento de texto en Chrome a 320, 360, 375, 390, 681, 768, 981, 1280 y 1440 px. Las mediciones de la propuesta inicial que siguen corresponden a otra composición.
+
+En el build final del mosaico, la misma prueba local de carga a 1440 y 390 px registró respectivamente 688 y 184 ms de LCP. En ambos tamaños el CLS fue 0, con 249 515 bytes de scripts y 1 123 840 de imágenes. Una muestra por tamaño, sin extrapolar a producción.
+
 ## Prueba en Chrome local, alto 800
 
 | Ancho | Actual                     | Rejilla                | Portada                  | Detalle                  |

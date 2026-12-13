@@ -89,10 +89,23 @@ export async function casePage(params: CaseProps['params'], locale: Locale) {
           <p className="text-[clamp(22px,2.2vw,34px)] leading-tight mt-6 max-w-[48ch]">
             {p.summary[locale]}
           </p>
+          {p.wip && (
+            <a
+              href={p.repo}
+              className="mt-8 flex flex-wrap items-center justify-between gap-4 border-l-4 border-coral bg-coral/10 p-5"
+            >
+              <span className="max-w-[60ch]">{p.status[locale]}</span>
+              <span className="text-coral underline">
+                {es ? 'Seguir el desarrollo en GitHub' : 'Follow development on GitHub'} ↗
+              </span>
+            </a>
+          )}
           <dl className="grid gap-5 md:grid-cols-3 border-t border-border pt-6 mt-10">
             {[
               [es ? 'Mi papel' : 'My role', p.role[locale]],
-              [es ? 'Estado' : 'Status', p.status[locale] + ' · ' + p.verified],
+              p.wip
+                ? [es ? 'Última revisión' : 'Last reviewed', p.verified]
+                : [es ? 'Estado' : 'Status', p.status[locale] + ' · ' + p.verified],
               [es ? 'Tecnología' : 'Stack', p.stack.join(' · ')],
             ].map(([label, value]) => (
               <div key={label}>

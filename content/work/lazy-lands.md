@@ -86,7 +86,7 @@ La sesión podía guardarse aunque fallara la generación de recuerdos. En la pa
 
 Añadí la opción de volver a pedir sugerencias sobre la sesión guardada. Ahora, al reintentar, la pantalla distingue un error de una lista vacía. Las pruebas cubren dos intentos seguidos sin modificar la partida y el rechazo de un borrador que aún no se ha jugado.
 
-Lazy Lands está en beta abierta. Queda por medir cuánto tiempo cuesta revisar las propuestas frente a releer las notas. Lorekeeper es otro proyecto en desarrollo. Aquí el trabajo se centra en las decisiones que toma quien dirige entre una partida y la siguiente.
+Lazy Lands está en beta abierta. Queda por medir cuánto tiempo cuesta revisar las propuestas frente a releer las notas. Con Lorekeeper estoy explorando otra parte de la preparación de una partida. Cuando dos notas se contradicen, ¿cómo encuentro la sesión en la que cambió algo?
 
 # en
 
@@ -114,4 +114,4 @@ A session could be saved even if memory generation failed. On the review screen,
 
 I added a way to request fresh suggestions from the saved session. On retry, the screen now distinguishes an error from an empty result. Tests cover two consecutive retries without changing the session and rule out recovering memories from an unplayed draft.
 
-Lazy Lands is in open beta. I haven’t measured how long review takes compared with rereading the notes. Lorekeeper is a separate project in development. The focus here is on the decisions a DM makes between games.
+Lazy Lands is in open beta. I haven’t measured how long review takes compared with rereading the notes. With Lorekeeper I’m exploring another part of session prep. When two notes disagree, how do I find the session where something changed?

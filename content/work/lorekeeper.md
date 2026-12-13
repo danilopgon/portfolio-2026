@@ -18,14 +18,14 @@ teaser:
   es: Cómo consultar las notas de una campaña de rol y comprobar de qué sesión sale cada respuesta.
   en: How to search a tabletop campaign and trace an answer back to the session notes.
 summary:
-  es: 'La habitación costaba tres monedas en la primera sesión y cinco en la tercera. Con Lorekeeper, un experimento de Lazy Lands, estoy probando cómo consultar las notas de una campaña de rol sin perder la pista de cuándo cambió cada dato.'
-  en: 'The room cost three coins in the first session and five in the third. With Lorekeeper, a Lazy Lands experiment, I’m exploring how to search a tabletop campaign’s notes while keeping track of when the facts changed.'
+  es: 'Lorekeeper nace de Lazy Lands y de mis partidas de Dungeons & Dragons con amigos. Estoy construyendo un buscador para consultar las notas de una campaña y comprobar en qué sesión cambió un dato.'
+  en: 'Lorekeeper grew out of Lazy Lands and the Dungeons & Dragons games I play with friends. I’m building a search tool for campaign notes so I can trace a change back to the session where it happened.'
 role:
   es: Diseño del producto, desarrollo web y evaluación de la búsqueda
   en: Product design, web development and retrieval evaluation
 status:
-  es: En desarrollo · búsqueda implementada y chat en construcción
-  en: Work in progress · search implemented, chat under development
+  es: En desarrollo · Ya puedes buscar en las notas. Estoy trabajando en el chat web y evaluando qué modelo usar.
+  en: Work in progress · You can already search the notes. I’m building the web chat and evaluating which model to use.
 caption:
   es: 'Búsqueda de «Mirela» en la interfaz de Fuentes. Datos ficticios del corpus de pruebas con respuestas de la API simuladas.'
   en: 'Searching for “Mirela” in the Sources interface. Fictional notes from the test corpus with simulated API responses.'
@@ -63,7 +63,7 @@ sources:
 
 ## Dos precios para la misma habitación
 
-Mirela es la posadera de una campaña ficticia que uso para probar el buscador. En la sesión tres sube el precio porque ha subido el grano. Si el buscador solo recupera la primera nota, el modelo puede dar una respuesta perfectamente documentada y cobrar dos monedas de menos.
+Mirela es la posadera de una campaña ficticia que uso para probar el buscador. En la primera sesión cobra tres monedas por noche. En la tercera sube la tarifa a cinco porque el grano se ha encarecido. Si el buscador solo recupera la primera nota, el modelo puede dar una respuesta perfectamente documentada y cobrar dos monedas de menos.
 
 En Lazy Lands, quien dirige la partida decide qué recuerdos acepta. Aquí parto de las notas que ya ha escrito. Pueden incluir lo que pasó, lo que tenía preparado y lo que los jugadores todavía no han averiguado. Por eso cada fuente pertenece a una campaña y puede llevar el número de sesión y una etiqueta que distingue, por ejemplo, una escena preparada de otra que ya se jugó.
 
@@ -97,7 +97,7 @@ La búsqueda ya tiene interfaz. El servidor del chat puede transmitir respuestas
 
 ## Two prices for the same room
 
-Mirela runs the inn in a fictional campaign I use to test retrieval. In session three she raises her rate because grain has become more expensive. If the search only finds the first note, the model can give a well-sourced answer and still undercharge by two coins.
+Mirela runs the inn in a fictional campaign I use to test retrieval. She charges three coins a night in the first session. By the third, grain prices have risen and she charges five. If the search only finds the first note, the model can give a well-sourced answer and still undercharge by two coins.
 
 In Lazy Lands, the Game Master decides which memories to accept. Here I start with notes they’ve already written. Those notes can mix events at the table, plans for future sessions and secrets the players haven’t uncovered. Each source belongs to one campaign and can carry a session number and a label distinguishing a planned scene from one that actually happened.
 

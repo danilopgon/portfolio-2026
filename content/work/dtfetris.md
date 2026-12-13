@@ -57,8 +57,8 @@ teaser:
   es: 'Cómo encajar los diseños de un pedido en planchas de 58 × 100 cm sin invadir el margen de impresión.'
   en: 'How to fit an order’s designs onto 58 × 100 cm sheets while keeping the print margins clear.'
 summary:
-  es: 'Una herramienta de escritorio para distribuir diseños de impresión DTF y exportar cada hoja a 300 ppp.'
-  en: 'A desktop tool that arranges designs for direct-to-film printing and exports each sheet at 300 dpi.'
+  es: 'Hice DTFetris para dejar de colocar a mano cada diseño sobre las planchas de impresión textil. Ahora preparo el pedido en el escritorio, reviso cómo encajan las piezas y exporto un archivo por plancha.'
+  en: 'I built DTFetris to stop arranging artwork by hand on sheets of transfer film. Now I can set up an order in the desktop app, check the layout and export one file per sheet.'
 role:
   es: 'Desarrollo del motor de composición y la exportación'
   en: 'Layout engine and export development'
@@ -72,7 +72,11 @@ caption:
 
 # es
 
-## Cuánto ocupa cada copia
+## El pedido que me hizo volver a DTFetris
+
+En El Rincón del Trabajador necesitábamos aprovechar mejor cada plancha de impresión DTF. Empecé a automatizar la distribución de los diseños, pero dejé el proyecto a medias para dedicarme a otros proyectos personales.
+
+Entonces me tocó preparar un pedido de 44 piezas, con ocho referencias y dos colores. Volvía a tener delante la tarea que quería ahorrarme. Retomé DTFetris con ese pedido sobre la mesa.
 
 Un mismo dibujo puede ir pequeño en el pecho de una camiseta y grande en la espalda de otra. Antes de transferirlo a la tela hay que imprimir todas las copias sobre film. DTFetris reúne los diseños de un pedido en una aplicación de escritorio donde se indican las medidas máximas, la cantidad y si se permite girar cada diseño.
 
@@ -100,7 +104,7 @@ La prueba reproduce el problema con un SVG de 235 × 235 unidades y un dibujo de
 
 ## Preparar el pedido desde una conversación
 
-Ya puedo pedirle a un agente externo que tome un logotipo de una carpeta, prepare veinte copias de hasta 10 × 8 cm y permita girarlas. El servidor MCP local le da acceso al motor sin tener que abrir la ventana de DTFetris. Si faltan los centímetros, el agente debe preguntarlos. El tamaño en píxeles no dice cuánto debe ocupar el logotipo en la camiseta.
+Ya puedo pedirle a un agente de IA que tome un logotipo de una carpeta, prepare veinte copias de hasta 10 × 8 cm y permita girarlas. El servidor MCP local le da acceso al motor sin tener que abrir la ventana de DTFetris. Si faltan los centímetros, el agente debe preguntarlos. El tamaño en píxeles no dice cuánto debe ocupar el logotipo en la camiseta.
 
 Preparar y exportar son dos pasos distintos. El agente puede guardar el pedido en JSON para que abra las planchas en el escritorio y las revise antes de pedir los PNG.
 
@@ -112,7 +116,11 @@ El piloto con un taller está pendiente. Quiero comparar cómo interpretan disti
 
 # en
 
-## How much space does a copy need?
+## The order that brought me back to DTFetris
+
+At El Rincón del Trabajador we needed to make better use of each sheet of direct-to-film transfer material. I started automating the layout, then put the project aside halfway through to work on other personal projects.
+
+Then I had to prepare an order for 44 pieces across eight product codes and two colours. I was back to doing the very job I’d set out to automate. That order got me working on DTFetris again.
 
 A print shop might put a small logo on the chest of one T-shirt and a large version on the back of another. Before the artwork goes onto fabric, every copy has to fit on sheets of transfer film. DTFetris is a desktop app where you collect the artwork for an order, set maximum dimensions and copy counts, and decide which designs can rotate.
 

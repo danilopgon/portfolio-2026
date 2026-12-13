@@ -88,6 +88,47 @@
   filter: brightness(0.9);
 }
 
+@keyframes enterCard {
+  from {
+    opacity: 0.35;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 45%) {
+    .card:not(:focus-visible) {
+      animation: enterCard auto ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  .card {
+    transition: scale 180ms var(--ease-snap);
+  }
+  .card:active {
+    scale: 0.985;
+    transition-duration: 90ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card h3 span {
+    transition: transform 220ms var(--ease-snap);
+  }
+  .card:hover h3 span {
+    transform: translate(4px, -4px);
+  }
+  .card:hover {
+    --preview-transform: translateY(-5px) scale(1.045);
+  }
+}
+
 @media (max-width: 980px) {
   .card {
     --screen-height: 16vw;

@@ -11,7 +11,7 @@ export default function Projects({ projects }: { projects: ProjectCard[] }) {
     <section id="projects" aria-labelledby="projects-heading" className="border-b border-border">
       <SectionHeader id="projects-heading" title={t.projects.title} number="03" />
       <div className={styles.grid}>
-        {projects.map(({ slug, name, featured, teaser, image, width, height }) => (
+        {projects.map(({ slug, name, featured, wip, teaser, image, width, height }) => (
           <a
             key={slug}
             href={`${locale === 'es' ? '' : '/en'}/work/${slug}`}
@@ -19,6 +19,11 @@ export default function Projects({ projects }: { projects: ProjectCard[] }) {
             data-featured={featured}
           >
             <div className={styles.copy}>
+              {wip && (
+                <span className={styles.wip}>
+                  {locale === 'es' ? 'En desarrollo' : 'Work in progress'}
+                </span>
+              )}
               <h3>
                 {name}
                 <span aria-hidden="true">↗</span>

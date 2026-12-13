@@ -1,6 +1,6 @@
 # #21 · Engineering in print · 13 de diciembre de 2026
 
-Decisión previa a #22 sobre a780e99. [Matriz de destacados](featured.md) y [contraste de secundarios](secondary.md). Publicar DTFetris, Holy Seitan, Gachas, Lazy Lands, Hotel Sur y la guía multiviaje tras verificar su captura segura. Lorekeeper ya ha pasado 05A pero sigue en desarrollo, queda en la trayectoria. Por decisión posterior del titular, El Rincón se reserva al estudio. Descartada la promesa de actualización trihoraria de AEMET y corregido el límite estricto de 48 horas.
+Decisión previa a #22 sobre a780e99. [Matriz de destacados](featured.md) y [contraste de secundarios](secondary.md). La selección revisada incluye DTFetris, Holy Seitan, Gachas, Lazy Lands, Hotel Sur y Lorekeeper como trabajo en curso. La guía multiviaje queda como borrador hasta que evolucione. Por decisión posterior del titular, El Rincón se reserva al estudio. Descartada la promesa de actualización trihoraria de AEMET y corregido el límite estricto de 48 horas.
 
 ## Selección final · mosaico B
 
@@ -8,7 +8,7 @@ Decisión previa a #22 sobre a780e99. [Matriz de destacados](featured.md) y [con
 
 Tras comparar dos variantes bento, Dani eligió la B. Las seis tarjetas muestran el producto. DTFetris ocupa la mitad de la primera fila en escritorio y abre el mosaico a ancho completo en móvil. Cada ficha tiene una frase breve en español e inglés. La sección sigue después de Cómo trabajo. Comprobamos enlaces por teclado y desbordamiento de texto en Chrome a 320, 360, 375, 390, 681, 768, 981, 1280 y 1440 px. Las mediciones de la propuesta inicial que siguen corresponden a otra composición.
 
-En el build final del mosaico, la misma prueba local de carga a 1440 y 390 px registró respectivamente 688 y 184 ms de LCP. En ambos tamaños el CLS fue 0, con 249 515 bytes de scripts y 1 123 840 de imágenes. Una muestra por tamaño, sin extrapolar a producción.
+En el primer build del mosaico, antes de sustituir la guía por Lorekeeper, la misma prueba local de carga a 1440 y 390 px registró respectivamente 688 y 184 ms de LCP. En ambos tamaños el CLS fue 0, con 249 515 bytes de scripts y 1 123 840 de imágenes. Una muestra por tamaño, sin extrapolar a producción.
 
 ## Prueba en Chrome local, alto 800
 
@@ -55,6 +55,6 @@ Scripts de 250 281 a 249 762 bytes. Imágenes de 2 592 686 a 731 975–758 113 b
 
 [Distribución simulada](step-dtfetris.webp) · [Diferencias simuladas](step-holy-seitan.webp)
 
-Marco común aplicado a capturas sin fondo añadido. [DTFetris](plate-dtfetris.webp) · [Holy Seitan](plate-holy-seitan.webp) · [Gachas](plate-dia-de-gachas.webp) · [Lazy Lands](plate-lazy-lands.webp) · [Hotel Sur](plate-hotel-sur.webp) · [Guía sin conexión](plate-escapadas.webp).
+Marco común aplicado a capturas sin fondo añadido. [DTFetris](plate-dtfetris.webp) · [Holy Seitan](plate-holy-seitan.webp) · [Gachas](plate-dia-de-gachas.webp) · [Lazy Lands](plate-lazy-lands.webp) · [Hotel Sur](plate-hotel-sur.webp) · [Lorekeeper](plate-lorekeeper.webp).
 
 Para una futura issue independiente del estudio, partir de la captura y el encargo documentado de DTFetris. Plantear allí el relato comercial, el diseño y la publicación.

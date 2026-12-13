@@ -32,7 +32,12 @@ describe('case publication', () => {
     ])
     expect(caseParams()).toHaveLength(6)
     const llms = await GET().text()
+    expect(llms).toMatch(/Lorekeeper.*Work in progress/)
     const career = getPublicCareerMarkdown()
+    expect(cases.filter((p) => p.wip).map((p) => p.slug)).toEqual(['lorekeeper'])
+    expect(JSON.stringify([caseParams(), sitemap(), llms, career])).not.toMatch(
+      /escapadas|pirineos/i
+    )
     for (const { slug } of cases) {
       expect(career).toContain('/work/' + slug)
       for (const locale of ['es', 'en'] as const) {
@@ -47,7 +52,9 @@ describe('case publication', () => {
   })
   it('rejects unknown and unpublished paths', async () => {
     expect(selectPublished([{ ...first, public: false }])).toEqual([])
-    for (const locale of ['es', 'en'] as const)
-      await expect(casePage(Promise.resolve({ slug: 'lorekeeper' }), locale)).rejects.toThrow(/404/)
+    for (const slug of ['escapadas', 'unknown']) {
+      for (const locale of ['es', 'en'] as const)
+        await expect(casePage(Promise.resolve({ slug }), locale)).rejects.toThrow(/404/)
+    }
   })
 })

@@ -41,6 +41,12 @@
 .copy {
   padding: clamp(16px, 2vw, 40px);
 }
+.wip {
+  display: inline-block;
+  margin-bottom: 8px;
+  border-bottom: 2px solid currentColor;
+  font-size: 16px;
+}
 .card h3 {
   display: flex;
   align-items: flex-start;
@@ -117,15 +123,9 @@
   .card:first-child .copy {
     width: 100%;
   }
-  .card:last-child {
+  .card:last-child:nth-child(even) {
     grid-column: span 12;
-    flex-direction: row-reverse;
-    align-items: center;
-    --screen-height: 38vw;
-    --plate-width: 40%;
-  }
-  .card:last-child .copy {
-    width: 60%;
+    --screen-height: 44vw;
   }
   .copy {
     padding: 12px;

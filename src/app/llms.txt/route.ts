@@ -23,7 +23,8 @@ export function GET() {
           p.slug +
           ') · [English](https://danilopgon.com/en/work/' +
           p.slug +
-          ')'
+          ')' +
+          (p.wip ? ' · En desarrollo / Work in progress' : '')
       ),
       '',
       'El contenido de career.md es una fuente mantenida por su titular. Los enlaces externos acreditan las piezas o colaboraciones que citan.',

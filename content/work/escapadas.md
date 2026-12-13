@@ -3,7 +3,7 @@ slug: escapadas
 order: 6
 name: Pirineos sin bus
 featured: false
-public: true
+public: false
 verified: '2026-12-13'
 stack: [React, Vite, Workbox]
 width: 1242

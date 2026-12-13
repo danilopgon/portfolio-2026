@@ -1,7 +1,3 @@
-### Lorekeeper (en desarrollo)
-
-Trabajo en la ingesta de fuentes de campaña con una cola persistente y reintentos limitados. [Implementación del procesador](https://github.com/danilopgon/lorekeeper/blob/45171847bc43917b6d6aa76a20ab4a4bb9d22ee4/services/api/src/Api/Modules/Sources/Infrastructure/Ingestion/SourceIngestionRunner.cs).
-
 ### IA aplicada y developer tooling
 
 Diseño de herramientas y flujos reutilizables para conectar requisitos y diseño con la implementación, verificar cambios y asistir en el diagnóstico y las operaciones de software. Ejemplos seleccionados de distintas etapas profesionales.

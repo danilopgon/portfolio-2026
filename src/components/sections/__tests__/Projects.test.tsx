@@ -11,6 +11,8 @@ describe('Projects', () => {
     const links = screen.getAllByRole('link')
     expect(links.map((a) => a.getAttribute('href'))).toEqual(projects.map((p) => '/work/' + p.slug))
     expect(links[0]).toHaveAccessibleName(/DTFetris/)
+    expect(screen.getByRole('link', { name: /Lorekeeper/ })).toHaveTextContent('En desarrollo')
+    expect(screen.queryByRole('link', { name: /Pirineos/ })).toBeNull()
     projects.forEach((project, index) => {
       expect(links[index]).toHaveTextContent(project.teaser.es)
       expect(links[index].querySelector('img')).toHaveAttribute('alt', '')

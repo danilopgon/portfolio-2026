@@ -116,20 +116,21 @@ function PrintSheet({ step, es }: { step: number; es: boolean }) {
 }
 
 function Recipe({ step, es }: { step: number; es: boolean }) {
-  const ingredient = es ? 'Limón' : 'Lemon'
+  const ingredient = es ? 'Azúcar moreno' : 'Brown sugar'
   return (
     <>
-      <g transform="translate(68 129) rotate(-23)">
-        <circle r="48" className={styles.accent} />
-        <circle r="41" fill="var(--black)" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <path
-            key={i}
-            transform={`rotate(${45 * i})`}
-            d="M-12 -35Q0 -40 12 -35L2 -7Q0 -4 -2 -7Z"
-          />
+      <g transform="translate(68 135)">
+        {[
+          [0, -34],
+          [-26, 9],
+          [26, 9],
+        ].map(([x, y]) => (
+          <g key={x} transform={`translate(${x} ${y})`} stroke="var(--black)" strokeWidth="2">
+            <path d="M-25 -14 0 -28 25 -14 0 0Z" />
+            <path d="M-25 -14 0 0V28L-25 14Z" className={styles.accent} />
+            <path d="M25 -14 0 0V28L25 14Z" className={styles.accent} opacity=".7" />
+          </g>
         ))}
-        <path className={styles.accent} d="M0 -51Q13 -78 48 -66Q34 -42 0 -51" />
       </g>
       <text x="68" y="206" textAnchor="middle">
         {ingredient}
@@ -140,7 +141,7 @@ function Recipe({ step, es }: { step: number; es: boolean }) {
             {es ? 'Cambiar a' : 'Change to'}
           </text>
           <text x="143" y="164" className={styles.large} style={{ fontSize: 70 }}>
-            30 ml
+            15 g
           </text>
           <path d="M144 178H325" stroke="var(--coral)" strokeWidth="3" />
           <text x="145" y="203">
@@ -151,11 +152,11 @@ function Recipe({ step, es }: { step: number; es: boolean }) {
       {step === 1 && (
         <>
           <text x="145" y="119" className={styles.large}>
-            − 15 ml
+            − 20 g
           </text>
           <path d="M145 139H330" stroke="var(--dim)" />
           <text x="145" y="190" className={styles.large} fill="var(--coral)">
-            + 30 ml
+            + 15 g
           </text>
         </>
       )}
@@ -165,18 +166,18 @@ function Recipe({ step, es }: { step: number; es: boolean }) {
           <circle cx="153" cy="94" r="6" stroke="currentColor" fill="var(--black)" />
           <circle cx="153" cy="178" r="8" className={styles.accent} />
           <text x="176" y="100">
-            v1 · 15 ml
+            v1 · 20 g
           </text>
           <text x="176" y="155">
             {es ? 'Guardado' : 'Saved'}
           </text>
           <text x="175" y="197" className={styles.title}>
-            v2 · 30 ml
+            v2 · 15 g
           </text>
         </>
       )}
       <text x="18" y="254">
-        {es ? 'Receta de hummus' : 'Hummus recipe'}
+        {es ? 'Crumble de pera' : 'Pear crumble'}
       </text>
     </>
   )
@@ -210,20 +211,20 @@ export default function ProcessFigure({ slug, locale, step }: Props) {
         [
           es ? 'Propuesta' : 'Proposal',
           es
-            ? 'Usar 30 ml de limón en el hummus. Sin guardar.'
-            : 'Use 30 ml of lemon juice in the hummus. Unsaved.',
+            ? 'Usar 15 g de azúcar moreno en el crumble. Sin guardar.'
+            : 'Use 15 g of brown sugar in the crumble. Unsaved.',
         ],
         [
           es ? 'Cambios' : 'Changes',
           es
-            ? 'El limón del hummus pasa de 15 a 30 ml.'
-            : 'Lemon juice in the hummus changes from 15 to 30 ml.',
+            ? 'El azúcar moreno del crumble pasa de 20 a 15 g.'
+            : 'Brown sugar in the crumble changes from 20 to 15 g.',
         ],
         [
           es ? 'Historial' : 'History',
           es
-            ? 'La versión 2 guarda 30 ml de limón en el hummus. La primera conserva 15 ml.'
-            : 'Version 2 saves 30 ml of lemon juice in the hummus. Version 1 retains 15 ml.',
+            ? 'La versión 2 guarda 15 g de azúcar moreno en el crumble. La primera conserva 20 g.'
+            : 'Version 2 saves 15 g of brown sugar in the crumble. Version 1 retains 20 g.',
         ],
       ][step]
 

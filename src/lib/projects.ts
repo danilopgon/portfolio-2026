@@ -14,6 +14,7 @@ const project = z
     name: text,
     order: z.number().int().positive(),
     featured: z.boolean(),
+    wip: z.boolean().default(false),
     public: z.boolean(),
     verified: z.iso.date(),
     stack: z.array(text).min(1),
@@ -84,10 +85,11 @@ export function selectPublished(items: Project[]) {
     .sort((a, b) => a.order - b.order)
 }
 export function projectCards() {
-  return publishedProjects().map(({ slug, name, featured, teaser, image, width, height }) => ({
+  return publishedProjects().map(({ slug, name, featured, wip, teaser, image, width, height }) => ({
     slug,
     name,
     featured,
+    wip,
     teaser,
     image,
     width,

@@ -1,0 +1,35 @@
+.plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--dark);
+  aspect-ratio: 4/3;
+}
+.wash {
+  object-fit: cover;
+  filter: blur(40px) saturate(0.8);
+  transform: scale(1.35);
+  opacity: 0.72;
+  z-index: -1;
+}
+.screen {
+  position: relative;
+  width: 86%;
+  border-radius: clamp(4px, 0.65vw, 12px);
+  overflow: hidden;
+  box-shadow:
+    0 16px 36px #0005,
+    0 0 0 1px #ffffff38;
+}
+.plate[data-detail] {
+  aspect-ratio: auto;
+  padding: 5% 0;
+}
+.plate[data-detail] .screen {
+  width: 90%;
+}
+.plate[data-portrait='true'] .screen {
+  width: min(80%, 40vh);
+}

@@ -11,7 +11,7 @@ export default function Skills() {
 
   return (
     <section id="skills" aria-labelledby="skills-heading" className="border-b border-border">
-      <SectionHeader id="skills-heading" title={t.skills.title} number="02" />
+      <SectionHeader id="skills-heading" title={t.skills.title} number="03" />
 
       {/* Row 1: Desarrollo — 2 cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 border-b border-border">

@@ -6,14 +6,15 @@ import Projects from '@/components/sections/Projects'
 import Tooling from '@/components/sections/Tooling'
 import Contact from '@/components/sections/Contact'
 import { getExperiencesByLocale } from '@/lib/career'
+import { projectCards } from '@/lib/projects'
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <Projects projects={projectCards()} />
       <About />
       <Skills />
-      <Projects />
       <Tooling />
       <Experience experiencesByLocale={getExperiencesByLocale()} />
       <Contact />

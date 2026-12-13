@@ -23,7 +23,7 @@ describe('career source of truth', () => {
     expect(markdown).toContain('eldiario.es/castilla-la-mancha/')
     expect(markdown).toContain('proyecto del sector legaltech')
     expect(markdown).toContain('Pirineos sin bus')
-    expect(markdown).toContain('El Rincón del Trabajador')
+    expect(markdown).not.toMatch(/Grajo|El Rincón del Trabajador/i)
     expect(markdown).toContain('DTFetris')
     expect(markdown).not.toContain('Jaibu')
     expect(markdown).not.toContain('PENDIENTE DE DANI')

@@ -6,7 +6,7 @@ Esta carpeta es la fuente editorial de la experiencia profesional, no una nueva 
 
 1. `experience/*.md`: **una ficha por etapa**, en texto Markdown, con metadatos YAML en la cabecera.
 2. `profile.md`: biografía, trayectoria transversal y formación.
-3. `projects.md`: proyectos propios y herramientas complementarias.
+3. `projects.md`: notas complementarias. Los casos publicados se incorporan desde `content/work/`.
 
 `src/lib/career.ts` convierte estas fichas en:
 

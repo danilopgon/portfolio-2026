@@ -51,14 +51,14 @@ sources:
     es: 'Validación de la vista'
     en: 'Preview validation'
 title:
-  es: '¿Cómo encajar un pedido en hojas de 58 × 100 cm?'
-  en: 'How do you fit an order onto 58 × 100 cm sheets?'
+  es: 'El pedido de 44 piezas por el que retomé DTFetris'
+  en: 'The 44-piece order that got me back to building DTFetris'
 teaser:
-  es: 'Cómo encajar los diseños de un pedido en planchas de 58 × 100 cm sin invadir el margen de impresión.'
-  en: 'How to fit an order’s designs onto 58 × 100 cm sheets while keeping the print margins clear.'
+  es: 'Una aplicación de escritorio que distribuye los diseños de un pedido en planchas de impresión textil.'
+  en: 'A desktop app that arranges artwork on sheets of transfer film for textile printing.'
 summary:
-  es: 'Hice DTFetris para dejar de colocar a mano cada diseño sobre las planchas de impresión textil. Ahora preparo el pedido en el escritorio, reviso cómo encajan las piezas y exporto un archivo por plancha.'
-  en: 'I built DTFetris to stop arranging artwork by hand on sheets of transfer film. Now I can set up an order in the desktop app, check the layout and export one file per sheet.'
+  es: 'Dejé DTFetris a medias para dar prioridad a otros proyectos personales. Cuando me tocó preparar un pedido con ocho referencias y dos colores, volví a encontrarme con el problema que quería resolver.'
+  en: 'I’d put DTFetris aside to work on other personal projects. Then I had to lay out an order with eight product codes in two colours, and there was the problem I’d been trying to solve.'
 role:
   es: 'Desarrollo del motor de composición y la exportación'
   en: 'Layout engine and export development'
@@ -72,88 +72,76 @@ caption:
 
 # es
 
-## El pedido que me hizo volver a DTFetris
+## Colocar los diseños a mano
 
-En El Rincón del Trabajador necesitábamos aprovechar mejor cada plancha de impresión DTF. Empecé a automatizar la distribución de los diseños, pero dejé el proyecto a medias para dedicarme a otros proyectos personales.
+En El Rincón del Trabajador distribuíamos los diseños a mano sobre las planchas de impresión textil. Hice DTFetris para que bastara con indicar cuántas copias quería de cada diseño, el tamaño máximo y si podía girarlo.
 
-Entonces me tocó preparar un pedido de 44 piezas, con ocho referencias y dos colores. Volvía a tener delante la tarea que quería ahorrarme. Retomé DTFetris con ese pedido sobre la mesa.
+Al principio, si pedía un logotipo de hasta 20 × 20 cm, la aplicación reservaba todo el cuadrado. Un logo el doble de ancho que de alto dejaba la mitad vacía. Ahora calculo lo que ocupa el dibujo y puedo colocar otra pieza en los 20 × 10 cm que sobran.
 
-Un mismo dibujo puede ir pequeño en el pecho de una camiseta y grande en la espalda de otra. Antes de transferirlo a la tela hay que imprimir todas las copias sobre film. DTFetris reúne los diseños de un pedido en una aplicación de escritorio donde se indican las medidas máximas, la cantidad y si se permite girar cada diseño.
-
-La primera versión reservaba la caja entera que pedía el usuario. Para un logotipo de proporción 2 a 1 con un máximo de 20 × 20 cm, eso dejaba media caja vacía. Cambié el cálculo para ajustar el dibujo visible sin deformarlo. Ahora ese logotipo ocupa 20 × 10 cm y el resto queda disponible para otra pieza.
-
-También cambió el espacio disponible en la plancha. El proveedor pasó de 60 a 58 cm de ancho útil y, en un encargo, unas piezas finas quedaron pegadas al borde. Separé el margen exterior de la distancia entre copias. Los trabajos nuevos parten de 58 × 100 cm, con 10 mm libres por cada lado y 3 mm entre piezas. Los antiguos que se guardaron sin margen siguen abriéndose con el borde a cero.
+El proveedor redujo el ancho útil de 60 a 58 cm. En un pedido, varias piezas finas quedaron pegadas al borde. Hice configurables tanto el margen como la separación entre piezas. Los trabajos nuevos parten de 10 y 3 mm respectivamente. Los antiguos conservan su margen original, incluso si era cero.
 
 ## Antes de abrir otra plancha
 
-Con esos márgenes quedan 56 × 98 cm para colocar los dibujos. Una pieza de 57 × 20 cm solo cabe si puede girar. Si el diseño lo impide, abrir otra plancha idéntica no resuelve nada. La aplicación señala qué copia se ha quedado fuera y conserva la distribución de las demás.
+En una plancha de 58 × 100 cm, el margen de 10 mm deja 56 × 98 cm útiles. Una pieza de 57 × 20 cm solo cabe si puede girar. Si el diseño lo impide, abrir otra plancha idéntica no resuelve nada. La aplicación señala qué copia se ha quedado fuera y conserva la distribución de las demás.
 
-Estudié la biblioteca rectangle-pack. Había que preparar las planchas de antemano y su respuesta de éxito o fallo para el conjunto dejaba pendiente cómo identificar esas copias. También habría que adaptar el giro por diseño.
+Descarté rectangle-pack porque tenía que decidir de antemano cuántas planchas usar y, si el pedido no cabía, la biblioteca no me decía qué pieza sobraba.
 
-Implementé en Rust una variante de MaxRects. Empieza por las piezas de mayor superficie y prueba cada copia en los huecos de todas las planchas abiertas. Entre las posiciones posibles prefiere la que deja menos espacio sobrante en el lado más ajustado. Solo abre otra plancha cuando agota esas opciones.
+Adapté MaxRects en Rust para empezar por las piezas más grandes. Para cada copia, el motor busca el hueco más ajustado por su lado corto entre todas las planchas abiertas. Si no encuentra ninguno, abre otra.
 
-Los desempates siguen un orden fijo. Puedo introducir los mismos diseños en otro orden y obtener la misma composición. La contrapartida es que una buena elección para la pieza actual puede dejar un hueco difícil de aprovechar después. El motor no garantiza el mínimo de planchas.
+El resultado se puede reproducir aunque cambie el orden de entrada. Una pieza bien ajustada puede dejar un hueco inútil más adelante, así que el motor no garantiza el mínimo de planchas.
 
 ## Medir el PNG que llega a imprenta
 
 Al exportar, la aplicación comprueba de nuevo que ninguna pieza invade el margen y genera un PNG por plancha a 300 ppp. Para un encargo real se configuraron 20 mm de margen y 13 mm entre piezas. Al medir los tres PNG, el borde libre más estrecho era de 20 mm.
 
-Quedaba otra fuente de error. Al importar un SVG con espacio transparente alrededor, medir el dibujo a la resolución original podía desplazar sus bordes al ampliarlo. Ahora la aplicación mide los SVG nuevos sobre una imagen de al menos 4700 píxeles en el lado largo. Para repetir la medición en un trabajo guardado hay que volver a importar el archivo.
+Al ampliar un SVG, el espacio transparente alrededor del dibujo podía falsear la medida. Ahora mido los SVG nuevos a un mínimo de 4700 píxeles en el lado largo. Para actualizar los antiguos hay que volver a importarlos.
 
-La prueba reproduce el problema con un SVG de 235 × 235 unidades y un dibujo de 17 cm. Al leer los píxeles del PNG exportado, cada borde quedó a un píxel o menos de su posición prevista. Falta comprobar cómo interpreta el archivo el software de impresión y medir la copia sobre el film.
+En la prueba con un dibujo de 17 cm, el error máximo fue de un píxel por borde en el PNG. Falta medir la impresión sobre el film.
 
 ## Preparar el pedido desde una conversación
 
-Ya puedo pedirle a un agente de IA que tome un logotipo de una carpeta, prepare veinte copias de hasta 10 × 8 cm y permita girarlas. El servidor MCP local le da acceso al motor sin tener que abrir la ventana de DTFetris. Si faltan los centímetros, el agente debe preguntarlos. El tamaño en píxeles no dice cuánto debe ocupar el logotipo en la camiseta.
+Conecté el motor a un servidor MCP local. Ahora puedo pedirle a un agente de IA veinte copias de un logo de hasta 10 × 8 cm. Si solo le paso la imagen, tiene que preguntarme las medidas de impresión.
 
-Preparar y exportar son dos pasos distintos. El agente puede guardar el pedido en JSON para que abra las planchas en el escritorio y las revise antes de pedir los PNG.
+El agente guarda el pedido en JSON. Puedo abrirlo en la aplicación de escritorio y revisar las planchas antes de exportarlas.
 
-## Próximo paso · piloto web en un taller
+## Revisar el pedido en el taller
 
-Quiero llevar esa revisión a la web. El plan es extraer el núcleo de Rust para que el escritorio, la web y el servidor MCP compartan las reglas de composición.
-
-El piloto con un taller está pendiente. Quiero comparar cómo interpretan distintos modelos las instrucciones del encargo y comprobar si la vista previa permite detectar errores de tamaño, cantidad o giro antes de mandar el trabajo a imprimir.
+Quiero probar con un taller si la vista previa ayuda a detectar errores de tamaño, cantidad o giro en los pedidos preparados por distintos modelos. Para revisarlos en el navegador, primero tengo que separar el motor de Rust de la aplicación de escritorio.
 
 # en
 
-## The order that brought me back to DTFetris
+## Laying out the artwork by hand
 
-At El Rincón del Trabajador we needed to make better use of each sheet of direct-to-film transfer material. I started automating the layout, then put the project aside halfway through to work on other personal projects.
+At El Rincón del Trabajador we laid out designs on transfer film by hand. I built DTFetris so I could just enter the quantity and maximum size of each design and say whether it could rotate.
 
-Then I had to prepare an order for 44 pieces across eight product codes and two colours. I was back to doing the very job I’d set out to automate. That order got me working on DTFetris again.
+The first version reserved a full 20 × 20 cm square for a logo that could be up to that size. A logo twice as wide as it is tall left half the square empty. Measuring the artwork itself freed up another 20 × 10 cm.
 
-A print shop might put a small logo on the chest of one T-shirt and a large version on the back of another. Before the artwork goes onto fabric, every copy has to fit on sheets of transfer film. DTFetris is a desktop app where you collect the artwork for an order, set maximum dimensions and copy counts, and decide which designs can rotate.
-
-The first version reserved the entire box you specified. Give a logo twice as wide as it is tall a 20 × 20 cm box and half of it would sit empty. I changed the calculation to fit the visible artwork within those bounds while preserving its proportions. The logo now takes up 20 × 10 cm, leaving room for another piece.
-
-The sheet itself changed too. The supplier reduced the usable width from 60 to 58 cm, and some narrow pieces in one order ended up right against the edge. I gave the outer margin its own setting, separate from the gap between copies. New jobs start with a 58 × 100 cm sheet, 10 mm clear on each side and 3 mm between pieces. Older jobs saved without a margin still open with a zero margin.
+The supplier cut the usable width from 60 to 58 cm. On one order, several narrow pieces ended up right against the edge. I made the margins and gaps adjustable. New jobs start with a 10 mm margin and 3 mm gaps. Older jobs keep their original margins, including zero.
 
 ## Before opening another sheet
 
-Those margins leave 56 × 98 cm for artwork. A 57 × 20 cm piece only fits if it can turn sideways. If the design rules that out, another identical sheet won’t help. The app flags the individual copy that didn’t fit and keeps the rest of the layout.
+A 10 mm margin on a 58 × 100 cm sheet leaves 56 × 98 cm for artwork. A 57 × 20 cm piece only fits if it can turn sideways. If the design rules that out, another identical sheet won’t help. The app flags the individual copy that didn’t fit and keeps the rest of the layout.
 
-I looked at the rectangle-pack library. It expected a set of sheets up front and returned success or failure for the whole job. I’d still have to work out how to report individual copies and handle rotation per design.
+I ruled out rectangle-pack because it needed a sheet count up front and couldn’t tell me which piece failed to fit.
 
-I implemented a variant of MaxRects in Rust. It starts with the largest pieces by area and tries each copy in the free spaces on every open sheet. It prefers the position with the least room left over on the tighter side. Only when those options run out does it open another sheet.
+I adapted MaxRects in Rust to place the largest pieces first. For each copy the engine looks across all open sheets for the tightest fit along the short side. It opens another sheet only when it runs out of options.
 
-Fixed tie-breaking rules mean I can enter the same designs in a different order and get the same layout. A snug fit now can leave an awkward gap later, so the engine can’t guarantee the fewest possible sheets.
+Changing the input order produces the same layout. A snug fit now can leave an awkward gap later, so the engine can’t guarantee the fewest possible sheets.
 
 ## Measuring the file that goes to print
 
 On export, the app checks again that every piece clears the margin and writes one PNG per sheet at 300 dpi. One order called for a 20 mm margin and 13 mm between pieces. Across the three exported PNGs, the narrowest clear border measured 20 mm.
 
-There was another source of error. When an SVG had transparent padding, measuring the artwork at its original resolution could shift the edges as it scaled up. The app now measures newly imported SVGs on an image at least 4,700 pixels along its longest side. To update the measurements in a saved job, you need to import the file again.
+Transparent padding could throw off the measurements when scaling an SVG. I now measure new imports at a minimum of 4,700 pixels on the long side. Older files need reimporting.
 
-A regression test uses a 235 × 235 unit SVG and a 17 cm print. Reading the exported PNG pixel by pixel put each edge within one pixel of its intended position. I still need to check how the print software interprets the file and measure the result on film.
+In a test with a 17 cm design, each edge of the PNG was within one pixel of its target. I still need to measure the print on film.
 
 ## Preparing an order in conversation
 
-I can already ask an external agent to pick up a logo from a folder, make twenty copies up to 10 × 8 cm each and allow rotation. A local MCP server gives the agent access to the engine without opening the DTFetris window. If the physical dimensions are missing, the agent needs to ask. Pixel counts can’t tell it how large the logo should be on a shirt.
+I connected the engine to a local MCP server. I can now ask an AI agent for twenty copies of a logo up to 10 × 8 cm. If I supply just the image, the agent needs to ask for the print dimensions.
 
-Preparation and export are separate steps. The agent can save the job as JSON so I can check the sheets on the desktop before asking for the PNG files.
+The agent can save the order as JSON so I can check the sheets in the desktop app before exporting.
 
-## Next step · a web pilot with a print shop
+## Reviewing the order at the print shop
 
-I want to bring that review step to the browser. The plan is to extract the Rust core so the desktop app, web interface and MCP server share the same layout rules.
-
-The print shop pilot is still ahead. I want to compare how different models interpret an order and see whether the preview helps catch mistakes in size, quantity or orientation before printing.
+I want to work with a print shop to see whether a preview helps catch errors in size, quantity or rotation across orders prepared by different models. To make that review work in a browser, I first need to separate the Rust engine from the desktop app.

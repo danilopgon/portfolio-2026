@@ -12,11 +12,11 @@ height: 850
 image: /images/projects/lorekeeper.webp
 repo: https://github.com/danilopgon/lorekeeper
 title:
-  es: ¿Cuánto cobra Mirela por una noche en la posada?
-  en: How much does Mirela charge for a night at the inn?
+  es: Buscar en las notas de una campaña de rol
+  en: Searching a tabletop campaign’s notes
 teaser:
-  es: Cómo consultar las notas de una campaña de rol y comprobar de qué sesión sale cada respuesta.
-  en: How to search a tabletop campaign and trace an answer back to the session notes.
+  es: Un buscador para volver a la sesión en la que cambió un precio, una pista o un acuerdo.
+  en: Trace a change in a price, a clue or a deal back to the session where it happened.
 summary:
   es: 'Lorekeeper nace de Lazy Lands y de mis partidas de Dungeons & Dragons con amigos. Estoy construyendo un buscador para consultar las notas de una campaña y comprobar en qué sesión cambió un dato.'
   en: 'Lorekeeper grew out of Lazy Lands and the Dungeons & Dragons games I play with friends. I’m building a search tool for campaign notes so I can trace a change back to the session where it happened.'
@@ -27,8 +27,8 @@ status:
   es: En desarrollo · Ya puedes buscar en las notas. Estoy trabajando en el chat web y evaluando qué modelo usar.
   en: Work in progress · You can already search the notes. I’m building the web chat and evaluating which model to use.
 caption:
-  es: 'Búsqueda de «Mirela» en la interfaz de Fuentes. Datos ficticios del corpus de pruebas con respuestas de la API simuladas.'
-  en: 'Searching for “Mirela” in the Sources interface. Fictional notes from the test corpus with simulated API responses.'
+  es: 'Resultados de la búsqueda de Mirela en Fuentes. Las notas son ficticias y las respuestas de la API están simuladas.'
+  en: 'Search results for Mirela in Sources, with fictional notes and simulated API responses.'
 sources:
   - url: https://github.com/danilopgon/lorekeeper/blob/a187557cf7f6c923362f7f9ad6c3bd80002b8539/PRODUCT.md
     es: Alcance del experimento
@@ -63,66 +63,62 @@ sources:
 
 ## Dos precios para la misma habitación
 
-Mirela es la posadera de una campaña ficticia que uso para probar el buscador. En la primera sesión cobra tres monedas por noche. En la tercera sube la tarifa a cinco porque el grano se ha encarecido. Si el buscador solo recupera la primera nota, el modelo puede dar una respuesta perfectamente documentada y cobrar dos monedas de menos.
+En la campaña ficticia que uso para probar Lorekeeper, Mirela cobra tres monedas por noche en la primera sesión y cinco en la tercera. Si el buscador solo encuentra la primera nota, el chat puede citarla correctamente y equivocarse de precio.
 
-En Lazy Lands, quien dirige la partida decide qué recuerdos acepta. Aquí parto de las notas que ya ha escrito. Pueden incluir lo que pasó, lo que tenía preparado y lo que los jugadores todavía no han averiguado. Por eso cada fuente pertenece a una campaña y puede llevar el número de sesión y una etiqueta que distingue, por ejemplo, una escena preparada de otra que ya se jugó.
+Las notas también mezclan escenas preparadas con otras que ya se jugaron. Por eso puedo etiquetar cada fuente y asociarla a una sesión de su campaña.
 
 ## Poder buscar aunque falle el modelo
 
-La primera versión útil permite importar archivos Markdown o de texto, pegar una nota y encontrar el fragmento original por palabras. PostgreSQL resuelve la búsqueda en español incluso si faltan tildes. Desde el resultado se puede abrir la fuente con las líneas marcadas.
+Empecé por la búsqueda de texto en PostgreSQL. Puedo pegar una nota o importar un archivo de texto o Markdown, buscar sin tildes y abrir el resultado con las líneas marcadas.
 
-Guardé cada versión y su tarea de procesamiento en la misma transacción de PostgreSQL. Una cola en memoria habría perdido los trabajos pendientes al reiniciar la API. A cambio, me toca controlar cuánto tiempo puede reservar una tarea cada proceso y cuándo se puede reintentar.
+Guardo la nota y su tarea de procesamiento en una misma transacción. Si reinicio la API, PostgreSQL conserva los trabajos pendientes.
 
 La generación de vectores va después. Si falla, la nota sigue disponible para buscar por texto. El chat tiene un límite distinto. Si no puede convertir la pregunta en un vector, señala el fallo en lugar de devolver una respuesta con una búsqueda incompleta.
 
-## Buscar «taberna» cuando escribí «posada»
+## La diferencia entre buscar por palabras y por significado
 
-«¿Cuánto cuesta dormir en la taberna?» pide el mismo dato sin usar las palabras de las notas. La búsqueda literal no encontró ningún resultado en esa prueba. Para el chat combino las coincidencias por palabras con las de significado y, si la pregunta menciona una sesión concreta, con sus fragmentos.
+En una prueba pregunté «¿Cuánto cuesta dormir en la taberna?». Las notas decían «posada» y la búsqueda literal no encontró nada. Para el chat combino esa búsqueda con otra por significado y doy cabida a los pasajes de la sesión indicada en la pregunta.
 
-Cada lista ordena los resultados a su manera. Con Reciprocal Rank Fusion sumo puntos según el puesto de cada fragmento en cada lista. Así puedo combinar las señales sin tener que decidir cuánto vale una coincidencia de texto frente a una distancia entre vectores.
+Con Reciprocal Rank Fusion combino las listas según la posición de cada fragmento. Así evito comparar directamente una puntuación de texto con una distancia entre vectores.
 
-El 12 de diciembre de 2026 comparé las tres variantes con 13 preguntas ficticias y vectores de bge-m3 guardados para repetir la prueba. La búsqueda por palabras falló en las tres paráfrasis. Tanto los vectores como la mezcla recuperaron todas las fuentes esperadas entre los diez primeros resultados. La diferencia estaba en el orden. Solo la mezcla situó una fuente pertinente en primer lugar en las 13 preguntas.
+Probé las tres variantes con 13 preguntas ficticias. La búsqueda literal falló en las tres paráfrasis. Tanto la vectorial como la combinada encontraron todas las fuentes esperadas entre los diez primeros resultados. Solo la combinada acertó en el primer puesto las 13 veces.
 
-El corpus entero de cada campaña cabía en el contexto del modelo. La prueba mide qué notas se recuperan y en qué orden. Queda por ver qué información se pierde cuando hay que dejar fragmentos fuera.
+Todas las notas cabían en el contexto del modelo. Aún tengo que probarlo con campañas que obliguen a descartar fragmentos.
 
 ## Qué pasa si cambio una nota después de citarla
 
-El servidor espera a que el modelo termine cada frase antes de mostrarla. Descarta las referencias a fragmentos que no recibió y retira las frases que se quedan sin cita, con una excepción para «Las notas no lo dicen». Una cita válida permite comprobar la frase. Aún hay que leerla para saber si la respalda.
+Antes de mostrar cada frase, el servidor descarta las citas a fragmentos que el modelo nunca recibió. Si la frase se queda sin citas, la retira, salvo cuando indica que las notas no contienen la respuesta. Comprobar si el pasaje respalda lo que dice el chat sigue requiriendo leerlo.
 
-Al volver a abrir una cita, la API distingue si la fuente sigue igual, ha cambiado o se ha retirado. Así una corrección de la tarifa de Mirela no convierte la versión nueva en la supuesta prueba de una respuesta antigua.
-
-La búsqueda ya tiene interfaz. El servidor del chat puede transmitir respuestas y reintentar turnos. Sigo trabajando en la conversación completa en la web y en cómo evaluar el modelo antes de ponerlo en producción.
+Al abrir una cita, la API indica si la nota cambió o se eliminó desde que el chat la usó.
 
 # en
 
 ## Two prices for the same room
 
-Mirela runs the inn in a fictional campaign I use to test retrieval. She charges three coins a night in the first session. By the third, grain prices have risen and she charges five. If the search only finds the first note, the model can give a well-sourced answer and still undercharge by two coins.
+In my test campaign, Mirela charges three coins a night in session one and five in session three. If search only finds the first note, the chat can quote it accurately and still give the wrong price.
 
-In Lazy Lands, the Game Master decides which memories to accept. Here I start with notes they’ve already written. Those notes can mix events at the table, plans for future sessions and secrets the players haven’t uncovered. Each source belongs to one campaign and can carry a session number and a label distinguishing a planned scene from one that actually happened.
+Notes often mix planned scenes with events that actually happened. I can label each source and tie it to a session in its campaign.
 
 ## Keeping search available when the model fails
 
-The first useful version lets me import Markdown or text files, paste a note and search for the original passage by keyword. PostgreSQL handles Spanish word forms and missing accents. Opening a result highlights the matching lines in the source.
+I started with PostgreSQL text search. I can paste a note or import a text or Markdown file, search without accents and open the highlighted passage.
 
-I store each version and its processing job in the same PostgreSQL transaction. An in-memory queue would lose pending work on an API restart. The trade-off is having to manage how long a worker can hold a job and when another worker can retry it.
+I save the note and its processing job in one transaction. PostgreSQL keeps pending jobs through an API restart.
 
 Embedding generation comes later. If it fails, the note is still searchable by keyword. Chat has a different boundary. If the service can’t embed the question, it reports the failure instead of silently answering from a partial search.
 
 ## Searching for a tavern when the notes say inn
 
-“How much does it cost to sleep at the tavern?” asks for the same information in different words. In the Spanish test, keyword search returned nothing. For chat, I combine keyword matches with semantic matches and, when the question names a session, passages from that session.
+In one Spanish test I asked about a tavern. The notes used the word for inn. Keyword search returned nothing. For chat I combine keyword and semantic search with passages from any session named in the question.
 
-Each list ranks results on its own scale. Reciprocal Rank Fusion awards points based on a passage’s position in each list. That lets me combine signals without having to decide how much a keyword match is worth relative to the distance between two vectors.
+Reciprocal Rank Fusion combines the lists by position, so I don’t have to compare a text score directly with a vector distance.
 
-On 12 December 2026 I compared the three approaches on 13 synthetic questions with frozen bge-m3 vectors. Keyword search missed all three paraphrases. Vector search and fusion both retrieved every expected source in the top ten. The difference was the order. Only fusion put a relevant source first for all 13 questions.
+I tested all three approaches on 13 fictional questions. Keyword search missed all three paraphrases. Vector and hybrid search both found every expected source in the top ten. Only hybrid search put a relevant source first all 13 times.
 
-Each campaign’s entire test corpus fit within the model’s context budget. This measures which notes come back and in what order. I still need to see what gets lost when some passages have to be left out.
+All the notes fit in the model’s context. I still need to test campaigns large enough to force passages out.
 
 ## What happens when I edit a cited note?
 
-The server waits for each sentence to finish before showing it. It strips references to passages the model never received and removes sentences left without a citation. The opening phrase “The notes don’t say” is an exception. A valid citation gives the reader a way to check a claim. It takes a look at the passage to tell whether it actually supports the claim.
+Before showing a sentence, the server drops citations to passages the model never received. It removes sentences left without citations unless they say the notes don’t contain the answer. You still need to read the passage to check the claim.
 
-When a reader reopens a citation, the API reports whether the source is unchanged, updated or removed. Correcting Mirela’s rate later shouldn’t make the new version look like the evidence behind an old answer.
-
-Search already has a web interface. The chat backend can stream answers and retry turns. I’m still working on the full conversation flow in the browser and on evaluating a model for production.
+Opening a citation shows whether the source has changed or been deleted since the chat used it.

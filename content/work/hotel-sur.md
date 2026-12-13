@@ -64,9 +64,9 @@ sources:
 
 ## Escuchar el disco desde la portada
 
-Hotel Sur es mi banda de rock y electrónica de Tarancón, en Cuenca. En la web, la esfera suspendida sobre el paisaje ocupa la primera pantalla. Justo debajo del título, «Escuchar ahora» abre el disco en Spotify. Se puede salir de la web por ahí sin haber hecho scroll.
+Hotel Sur es mi banda de rock y electrónica de Tarancón (Cuenca). Al entrar en nuestra web se ve la esfera suspendida sobre el paisaje de la portada. Debajo del título dejé el botón para escuchar el disco en Spotify.
 
-Para quien se queda, la portada da paso al resto de lanzamientos. Más abajo están la historia del grupo, la prensa, la tienda y los próximos conciertos. El reto era pasar de una imagen pensada para mirarla quieta a una página que se recorre de arriba abajo.
+Al bajar por la página se pasa de la portada a la discografía. Ahí es donde quería que se notara la profundidad del paisaje.
 
 ## Separar la esfera del paisaje
 
@@ -76,19 +76,17 @@ Dividí la escena en tres imágenes WebP. Ahora, al bajar por la página, la esf
 
 GSAP vincula la animación al recorrido de la página. Si vuelves hacia arriba, la escena se recompone. Separar las capas me obligó a ajustar el encuadre para pantallas estrechas. En móvil la esfera llega al 170 % de su tamaño inicial y en escritorio al 130 %.
 
-## Otra forma de recorrer la página
+## La portada sin animación
 
 Con la preferencia de movimiento reducido, la portada conserva las capas superpuestas y el enlace al disco. Se omiten el efecto de profundidad y el desplazamiento suavizado de Lenis. La sección sigue ocupando el mismo espacio en la página.
-
-En móvil, el menú da acceso directo al contacto y a la tienda. Cuando retiramos las reservas de camisetas, quité el anuncio de la portada y el enlace del menú. También desactivé el formulario y la ruta que enviaba los pedidos. La tienda sigue disponible por separado.
 
 # en
 
 ## Play the record from the cover
 
-Hotel Sur is my rock and electronic band from Tarancón, Spain. A sphere hangs over a landscape on the first screen of our website. Just below the title, “Escuchar ahora” opens the record on Spotify. You can leave the site that way without scrolling an inch.
+Hotel Sur is my rock and electronic band from Tarancón, Spain. Our site opens on the sphere floating above the landscape from the album cover. I put a link to the record on Spotify just below the title.
 
-Stay on the page and the cover gives way to our other releases, followed by the band’s story, press coverage, shop and upcoming shows. I needed a way to take an image made to be seen at rest and turn it into the opening of a page you move through.
+As you scroll down, the cover gives way to the rest of our discography. That’s where I wanted you to get a sense of the depth of the landscape.
 
 ## Lifting the sphere off the landscape
 
@@ -98,8 +96,6 @@ I split the scene into three WebP images. As you scroll down, the sphere grows w
 
 GSAP ties the animation to scroll position. Scroll back up and the cover comes together again. Separating the layers meant adjusting the framing for narrow screens. The sphere reaches 170% of its starting size on mobile and 130% on desktop.
 
-## A quieter way through the page
+## The still cover
 
 With reduced motion enabled, the layers and the link to the record stay in place. The page skips the parallax effect and Lenis smooth scrolling. The opening section still takes up the same amount of space.
-
-On mobile, the menu links straight to the contact page and shop. When we stopped taking T-shirt reservations, I removed the homepage banner and menu link. I also disabled the form and the endpoint that forwarded orders. The shop remains available separately.

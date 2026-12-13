@@ -9,7 +9,7 @@ export default function About() {
   const { t } = useLanguage()
   return (
     <section id="about" aria-labelledby="about-heading" className="border-b border-border">
-      <SectionHeader id="about-heading" title={t.about.title} number="02" />
+      <SectionHeader id="about-heading" title={t.about.title} number="01" />
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <RevealOnScroll className="px-6 py-12 md:px-16 md:py-16 border-b border-border lg:border-b-0 lg:border-r space-y-5">
           <p className="text-[19px] text-[var(--dim)] leading-[1.65] max-w-[62ch]">

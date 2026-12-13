@@ -22,9 +22,9 @@ export default function Navbar() {
   const wasOpenRef = useRef(false)
 
   const links = [
-    { href: '/#projects', label: t.nav.projects },
     { href: '/#about', label: t.nav.about },
     { href: '/#skills', label: t.nav.skills },
+    { href: '/#projects', label: t.nav.projects },
     { href: '/#tooling', label: t.nav.tooling },
     { href: '/#experience', label: t.nav.experience },
     { href: '/#contact', label: t.nav.contact },

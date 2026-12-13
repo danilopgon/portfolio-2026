@@ -12,9 +12,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Projects projects={projectCards()} />
       <About />
       <Skills />
+      <Projects projects={projectCards()} />
       <Tooling />
       <Experience experiencesByLocale={getExperiencesByLocale()} />
       <Contact />

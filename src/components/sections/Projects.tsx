@@ -10,7 +10,7 @@ export default function Projects({ projects }: { projects: ProjectCard[] }) {
   const es = locale === 'es'
   return (
     <section id="projects" aria-labelledby="projects-heading" className="border-b border-border">
-      <SectionHeader id="projects-heading" title={t.projects.title} number="01" />
+      <SectionHeader id="projects-heading" title={t.projects.title} number="03" />
       <div className="grid md:grid-cols-2">
         {projects.map(
           ({ slug, name, featured, summary, status, image, width, height, stack }, i) => {

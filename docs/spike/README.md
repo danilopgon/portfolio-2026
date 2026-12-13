@@ -30,6 +30,8 @@ Next 16.4.1 según lock y guías instaladas de layout, dynamic routes, generateS
 
 ## Validación de #22
 
+Las mediciones y capturas siguientes corresponden al ensayo con Trabajo seleccionado justo después del hero. Tras la revisión se recuperó el orden original de la home y el menú. Sobre mí ocupa el 01, Cómo trabajo el 02 y Trabajo seleccionado el 03. El botón del hero sigue llevando directamente a los casos.
+
 Una navegación por tamaño en Chrome instalado con Playwright, build de producción local, alto 800, idioma es-ES. Se leyó la última entrada LCP y se sumaron desplazamientos sin interacción antes de saltar a Trabajo. Se sumó transferSize por iniciador script e img. El servidor de imágenes y la actividad de la máquina afectan a los tiempos. A 1440 hubo otras comprobaciones simultáneas. El aumento de 64 ms en esa muestra merece seguimiento en campo. La reducción de transferencia sí coincide con dejar de descargar el PNG de Hotel Sur desde la portada.
 
 | Ancho | LCP ms antes → después | CLS antes → después | Índice                 | DTFetris                       | Holy Seitan                       |

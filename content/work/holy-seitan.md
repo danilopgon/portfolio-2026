@@ -64,27 +64,29 @@ caption:
 
 # es
 
-## Cocinar con la receta a la vista
+## Del editor web al chat
 
-Cuando María llegó al límite del plan gratuito de Notion, montamos nuestro propio recetario vegano. En la cocina dejamos la pantalla encendida con los ingredientes a la vista mientras seguimos los pasos.
+Cuando María llegó al límite del plan gratuito de Notion, montamos nuestro propio recetario vegano. Hice la web y el editor con Next.js. Guardo las recetas en PostgreSQL y uso Supabase para gestionar el acceso.
 
-Hice la web y el panel de edición con Next.js. Guardo las recetas en PostgreSQL y uso Supabase para gestionar el acceso. Los ingredientes van separados de los pasos, así puedo recalcular las cantidades al cambiar las raciones.
+Si le preguntaba a ChatGPT cómo mejorar un paso y me convencía la respuesta, aún tenía que abrir el editor, buscar la receta y copiar el cambio. Quería poder terminar esa tarea en la misma conversación.
 
-El 12 de diciembre de 2026 quise simplificar nuestro plato de kebab. Suelo hacer las patatas en la freidora de aire a 190 °C durante 18 minutos. Si añadía el seitán al final, solo necesitaba la olla para el arroz.
+Para eso monté un servidor MCP en una Edge Function de Supabase. Es la conexión que permite a ChatGPT buscar una receta, leer la versión que tenemos guardada y proponer una modificación con los permisos de mi cuenta.
 
-## Las patatas eran congeladas
+## Revisar antes de guardar
 
-Le pedí a ChatGPT que actualizara la receta. Al leer la propuesta vi que daba por hecho que usábamos patatas frescas. Usamos las congeladas de bolsa. Lo aclaré, mantuve los 18 minutos y pedí que guardara el cambio.
+El 12 de diciembre de 2026 le pedí a ChatGPT que simplificara nuestro plato de kebab. Quería añadir el seitán a la freidora de aire en los últimos minutos de las patatas y usar la olla solo para el arroz.
 
-Para editar desde el chat monté un servidor MCP en una función de Supabase. Me enseña qué ingredientes y pasos van a cambiar antes de guardar la receta.
+Al revisar los pasos vi que había dado por hecho que las patatas eran frescas. En casa usamos las congeladas de bolsa. Lo aclaré, mantuve los 18 minutos a 190 °C y pedí que guardara la corrección.
 
-El servidor comprueba que lo que va a guardar coincide con la propuesta. Si cambia una cantidad, exige otra propuesta. Para que el agente espere mi aprobación sigo dependiendo de que respete las instrucciones.
+Separé la edición en dos operaciones. La primera devuelve los cambios y un identificador de propuesta. La segunda comprueba ese identificador antes de escribir. Si se altera un paso, hace falta otra propuesta. El servidor puede comprobar que el contenido coincide, pero sigo dependiendo del agente para que espere mi aprobación.
 
 ## Al final eran los tropezones
 
-Al día siguiente, después de hacer gachas, pedí ajustar la harina y el agua. Luego reconsideré las raciones. Durante la conversación caí en que había echado demasiados tropezones a la sartén. Pedí volver a las cantidades originales y cambiar la preparación para servirlos aparte.
+Al día siguiente, después de hacer gachas, pedí ajustar la harina y el agua. Luego reconsideré las raciones. Durante la conversación caí en que había echado demasiados tropezones a la sartén.
 
-Lo hice con nuevas ediciones en el chat. También puedo recuperar una versión anterior desde el historial de PostgreSQL sin perder las intermedias. Si María guarda un cambio mientras tengo una propuesta abierta, tengo que pedir otra sobre la receta actualizada.
+Desde el chat volví a poner las cantidades originales y cambié los pasos para servir los tropezones aparte. También puedo recuperar una versión anterior desde el historial sin perder las intermedias.
+
+La web y el chat editan la misma receta. Si María guarda un cambio mientras reviso una propuesta, la versión que leyó ChatGPT ya está desfasada. El servidor rechaza la edición y tengo que pedir otra propuesta sobre la última versión.
 
 ## Los vasos de agua que no cambiaban
 
@@ -96,33 +98,35 @@ De las 27 recetas que migré en octubre de 2026, pude separar los ingredientes d
 
 ## Permisos de edición
 
-Supabase aplica los mismos permisos en la web y en el chat. El agente solo puede guardar cambios con una cuenta que tenga permiso de edición.
+Solo las cuentas con permiso de edición pueden guardar cambios. Desde el panel puedo revocar el acceso de ChatGPT.
 
 Uso la edición desde ChatGPT con nuestras recetas. Las 29 comprobaciones automatizadas pasaron en local. Aún no he verificado todos los flujos en producción.
 
 # en
 
-## Keeping the recipe in view
+## From the web editor to chat
 
-When María hit the limit on Notion’s free plan, we built our own vegan cookbook. We can keep the screen awake in the kitchen and see the ingredients alongside the steps.
+When María hit the limit on Notion’s free plan, we built our own vegan cookbook. I built the site and editor in Next.js, stored the recipes in PostgreSQL and used Supabase to manage access.
 
-I built the site and recipe editor with Next.js. I store recipes in PostgreSQL and use Supabase to manage access. Keeping ingredients separate from the instructions lets me recalculate quantities when I change the serving count.
+If I asked ChatGPT how to improve a step and liked the answer, I still had to open the editor, find the recipe and copy the change across. I wanted to finish the job in the same conversation.
 
-On 12 December 2026 I wanted to simplify our seitan kebab plate. I usually air-fry the chips for 18 minutes at 190 °C. If I added the seitan for the last few minutes, I’d only need a pan for the rice.
+I set up an MCP server as a Supabase Edge Function. It lets ChatGPT look up a recipe, read our saved version and propose an edit using my account’s permissions.
 
-## We use frozen chips
+## Reviewing an edit before saving
 
-I asked ChatGPT to update the recipe. Reading the proposed edit, I noticed it assumed we were starting with fresh potatoes. We use frozen chips straight from the bag. I corrected that, kept the 18 minutes and asked it to save the change.
+On 12 December 2026 I asked ChatGPT to simplify our seitan kebab plate. I wanted to add the seitan to the air fryer for the last few minutes of cooking the chips. That would leave just the rice to cook on the hob.
 
-To edit recipes in chat, I built an MCP server as a Supabase Edge Function. It shows me which ingredients and steps will change before I save the recipe.
+Reading the revised steps, I spotted an assumption. ChatGPT had started with fresh potatoes. We use frozen chips straight from the bag. I clarified that, kept the cooking time at 18 minutes at 190 °C and asked it to save the correction.
 
-The server checks that the edit matches the proposal. A change in quantity requires a new proposal. I still rely on the agent to follow instructions and wait for my approval.
+I split editing into two operations. The first returns the proposed changes and a proposal ID. The second checks that ID before writing. Changing a step requires a new proposal. The server can verify that the content matches, but I still rely on the agent to wait for my approval.
 
 ## It was the toppings
 
-The next day, after making gachas, I asked to adjust the flour and water. Then I reconsidered the serving count. As we went back and forth, I realised I’d mixed too many toppings into the pan. I asked ChatGPT to put the quantities back and change the instructions to serve the toppings on the side.
+The next day, after making gachas, I asked to adjust the flour and water. Then I reconsidered the serving count. As we went back and forth, I realised I’d mixed too many toppings into the pan.
 
-I made those edits in chat. I can also restore an earlier version from the PostgreSQL history without losing the intervening edits. If María saves a change while I have a proposal open, I need a fresh proposal based on the updated recipe.
+I asked ChatGPT to put the original quantities back and change the instructions to serve the toppings on the side. I can also restore a previous version from the history without losing the edits in between.
+
+The web editor and chat share the same recipe. If María saves a change while I’m reviewing a proposal, the version ChatGPT read is out of date. The server rejects the edit and I need a new proposal based on the latest version.
 
 ## The glasses of water stayed the same
 
@@ -134,6 +138,6 @@ I migrated 27 recipes in October 2026. I could extract ingredients automatically
 
 ## Editing permissions
 
-Supabase applies the same permissions on the web and in chat. The agent can only save changes through an account with editing rights.
+Only accounts with editing rights can save changes. I can revoke ChatGPT’s access from the admin panel.
 
 I use ChatGPT to edit our own recipes. All 29 automated checks passed locally. I haven’t verified every workflow in production yet.

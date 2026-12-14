@@ -85,7 +85,7 @@ La generación de vectores va después. Si falla, la nota sigue disponible para 
 
 ## La diferencia entre buscar por palabras y por significado
 
-En una prueba pregunté cuánto costaba dormir en la taberna. En las notas había escrito posada y la búsqueda literal no encontró nada. Para el chat combino la búsqueda por palabras con otra por significado. Si la pregunta menciona una sesión, recupero también pasajes de esa partida.
+En una prueba pregunté "¿Cuánto cuesta dormir en la taberna?". En las notas había escrito "posada" y la búsqueda literal no encontró nada. Para el chat combino la búsqueda por palabras con otra por significado. Si la pregunta menciona una sesión, recupero también pasajes de esa partida.
 
 Con Reciprocal Rank Fusion combino las listas según la posición de cada fragmento. Así evito comparar directamente una puntuación de texto con una distancia entre vectores.
 
@@ -129,7 +129,7 @@ Embedding generation comes later. If it fails, the note is still searchable by k
 
 ## Searching for a tavern when the notes say inn
 
-In one Spanish test I asked about a tavern. The notes used the word for inn. Keyword search returned nothing. For chat I combine keyword and semantic search with passages from any session named in the question.
+In one test I asked about a tavern ("taberna" in Spanish). The notes called it an inn ("posada"). Keyword search returned nothing. For chat I combine keyword and semantic search with passages from any session named in the question.
 
 Reciprocal Rank Fusion combines the lists by position, so I don’t have to compare a text score directly with a vector distance.
 

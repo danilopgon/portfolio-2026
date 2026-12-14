@@ -115,105 +115,86 @@ function PrintSheet({ step, es }: { step: number; es: boolean }) {
   )
 }
 
-function Recipe({ step, es }: { step: number; es: boolean }) {
-  const chips = es ? 'Patatas' : 'Chips'
-  const seitan = es ? 'Seitán' : 'Seitan'
+function RecipeFlow({ step, es }: { step: number; es: boolean }) {
+  if (step === 0)
+    return (
+      <>
+        <g textAnchor="middle">
+          <rect x="18" y="61" width="146" height="45" rx="4" className={styles.line} />
+          <text x="91" y="89">
+            {es ? 'Editor web' : 'Web editor'}
+          </text>
+          <rect x="196" y="61" width="146" height="45" rx="4" className={styles.line} />
+          <text x="269" y="89">
+            ChatGPT
+          </text>
+          <path
+            d="M91 106V184m-5-6 5 6 5-6M269 106v16m-5-6 5 6 5-6M269 164v20m-5-6 5 6 5-6"
+            className={styles.line}
+          />
+          <rect x="196" y="125" width="146" height="39" rx="4" className={styles.accent} />
+          <text x="269" y="150" fill="var(--black)">
+            {es ? 'Servidor MCP' : 'MCP server'}
+          </text>
+          <rect x="18" y="187" width="324" height="35" rx="4" />
+          <text x="180" y="210" fill="var(--black)">
+            PostgreSQL · Supabase
+          </text>
+        </g>
+        <text x="18" y="254">
+          {es ? 'Permisos de la cuenta' : 'Account permissions'}
+        </text>
+      </>
+    )
+  if (step === 1)
+    return (
+      <>
+        <text x="18" y="75" className={styles.file}>
+          propose_recipe_update
+        </text>
+        <rect x="18" y="89" width="324" height="66" rx="4" className={styles.line} />
+        <text x="32" y="115">
+          − {es ? 'Patatas frescas' : 'Fresh potatoes'}
+        </text>
+        <text x="32" y="141" fill="var(--coral)">
+          + {es ? 'Patatas congeladas' : 'Frozen chips'}
+        </text>
+        <path d="M32 155v37m-5-6 5 6 5-6" className={styles.line} />
+        <text x="49" y="180" className={styles.file} fill="var(--coral)">
+          proposal_id
+        </text>
+        <text x="18" y="215" className={styles.file}>
+          apply_recipe_update
+        </text>
+        <text x="18" y="254">
+          {es ? 'Validar antes de escribir' : 'Validate before writing'}
+        </text>
+      </>
+    )
   return (
     <>
-      {step === 0 && (
-        <>
-          <text x="18" y="94" className={styles.title}>
-            190 °C
-          </text>
-          <text x="342" y="94" textAnchor="end" className={styles.title}>
-            18 min
-          </text>
-          <rect x="18" y="110" width="324" height="42" rx="5" className={styles.accent} />
-          <text x="32" y="137" fill="var(--black)">
-            {chips}
-          </text>
-          <path d="M18 178H205l-7 -7m7 7-7 7" className={styles.guide} />
-          <rect x="218" y="157" width="124" height="42" rx="5" />
-          <text x="280" y="184" fill="var(--black)" textAnchor="middle">
-            {seitan}
-          </text>
-          <text x="18" y="254">
-            {es ? 'Freidora de aire' : 'Air fryer'}
-          </text>
-        </>
-      )}
-      {step === 1 && (
-        <>
-          <g
-            transform="translate(78 133)"
-            className={styles.line}
-            strokeWidth="3"
-            strokeLinecap="round"
-          >
-            {[0, 60, 120, 180, 240, 300].map((angle) => (
-              <path key={angle} transform={`rotate(${angle})`} d="M0 0V-48M-13-36L0-24 13-36" />
-            ))}
-          </g>
-          <text x="150" y="98">
-            {es ? 'Frescas' : 'Fresh'}
-          </text>
-          <path d="M146 93H213" stroke="var(--coral)" strokeWidth="2" />
-          <text x="149" y="146" className={styles.title} fill="var(--coral)">
-            {es ? 'Congeladas' : 'Frozen'}
-          </text>
-          <text x="150" y="180">
-            18 min · 190 °C
-          </text>
-          <text x="18" y="254">
-            {es ? 'Patatas del kebab' : 'Chips for the kebab'}
-          </text>
-        </>
-      )}
-      {step === 2 && (
-        <>
-          <g transform="translate(101 136)">
-            <path
-              d="M-67 0h-15M67 0h15"
-              stroke="currentColor"
-              strokeWidth="9"
-              strokeLinecap="round"
-            />
-            <circle r="68" className={styles.line} strokeWidth="3" />
-            <circle r="59" />
-            <path
-              d="M-37-4Q-29-40 12-36M-21 32Q21 48 36 6"
-              fill="none"
-              stroke="var(--black)"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </g>
-          <path d="M195 136H233l-8-8m8 8-8 8" className={styles.line} strokeWidth="2" />
-          <circle cx="289" cy="136" r="44" className={styles.line} strokeWidth="2" />
-          {[
-            [274, 119],
-            [299, 117],
-            [286, 138],
-            [306, 144],
-            [269, 150],
-            [291, 161],
-          ].map(([x, y], i) => (
-            <rect
-              key={x}
-              x={x - 8}
-              y={y - 6}
-              width="16"
-              height="12"
-              rx="3"
-              transform={`rotate(${i * 35} ${x} ${y})`}
-              className={styles.accent}
-            />
-          ))}
-          <text x="18" y="254">
-            {es ? 'Tropezones aparte' : 'Toppings on the side'}
-          </text>
-        </>
-      )}
+      <text x="18" y="83">
+        {es ? 'Propuesta del chat' : 'Chat proposal'}
+      </text>
+      <text x="18" y="131">
+        {es ? 'Receta guardada' : 'Saved recipe'}
+      </text>
+      <g textAnchor="middle" className={styles.title}>
+        <text x="294" y="88">
+          v1
+        </text>
+        <text x="294" y="136" fill="var(--coral)">
+          v2
+        </text>
+      </g>
+      <path d="M18 104H342M18 152H342" stroke="var(--border)" />
+      <path d="M24 176l22 22m0-22-22 22" stroke="var(--coral)" strokeWidth="4" />
+      <text x="63" y="195" className={styles.title}>
+        {es ? 'Versión desfasada' : 'Stale version'}
+      </text>
+      <text x="18" y="254">
+        {es ? 'Volver a leer y proponer' : 'Read again and propose'}
+      </text>
     </>
   )
 }
@@ -224,7 +205,7 @@ export default function ProcessFigure({ slug, locale, step }: Props) {
   if (!print && slug !== 'holy-seitan') return null
 
   const es = locale === 'es'
-  const simulation = print ? (es ? 'Simulación' : 'Simulation') : es ? 'Receta' : 'Recipe'
+  const simulation = es ? 'Simulación' : 'Simulation'
   const [title, description] = print
     ? [
         [
@@ -244,22 +225,22 @@ export default function ProcessFigure({ slug, locale, step }: Props) {
       ][step]
     : [
         [
-          es ? 'Plato de kebab' : 'Kebab plate',
+          es ? 'Acceso' : 'Access',
           es
-            ? 'Patatas en la freidora de aire durante 18 minutos a 190 °C. Añado el seitán al final.'
-            : 'Air-fry the chips for 18 minutes at 190 °C. Add seitan near the end.',
+            ? 'El editor web y ChatGPT acceden a las mismas recetas en PostgreSQL. ChatGPT usa el servidor MCP con los permisos de la cuenta conectada.'
+            : 'The web editor and ChatGPT access the same recipes in PostgreSQL. ChatGPT uses the MCP server with the connected account’s permissions.',
         ],
         [
-          es ? 'Corrección' : 'Correction',
+          es ? 'Propuesta' : 'Proposal',
           es
-            ? 'Cambio las patatas frescas por congeladas y mantengo los 18 minutos a 190 °C.'
-            : 'Use frozen chips instead of fresh potatoes. Keep 18 minutes at 190 °C.',
+            ? 'Cambiar patatas frescas por congeladas. El servidor comprueba el identificador de la propuesta antes de guardar.'
+            : 'Replace fresh potatoes with frozen chips. The server checks the proposal ID before saving.',
         ],
         [
-          'Gachas',
+          es ? 'Conflicto' : 'Conflict',
           es
-            ? 'Conservo las cantidades originales y sirvo los tropezones aparte.'
-            : 'Keep the original quantities and serve the toppings on the side.',
+            ? 'Si la receta pasa de v1 a v2, se rechaza la propuesta basada en v1. Hay que leer la receta actual y proponer de nuevo.'
+            : 'When the recipe changes from v1 to v2, the proposal based on v1 is rejected. Read the current recipe and propose again.',
         ],
       ][step]
 
@@ -278,7 +259,7 @@ export default function ProcessFigure({ slug, locale, step }: Props) {
         {simulation}
       </text>
       <path d="M18 45H342M18 233H342" stroke="var(--border)" />
-      {print ? <PrintSheet step={step} es={es} /> : <Recipe step={step} es={es} />}
+      {print ? <PrintSheet step={step} es={es} /> : <RecipeFlow step={step} es={es} />}
       <text x="342" y="254" textAnchor="end">
         {step + 1} / 3
       </text>

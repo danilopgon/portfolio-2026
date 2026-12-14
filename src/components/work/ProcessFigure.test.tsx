@@ -1,11 +1,19 @@
-﻿import { render } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import ProcessFigure from './ProcessFigure'
 
 it.each([
-  ['es', ['Seitán', 'Congeladas', 'Tropezones aparte'], ['seitán', 'congeladas', 'tropezones']],
-  ['en', ['Seitan', 'Frozen', 'Toppings on the side'], ['seitan', 'frozen', 'toppings']],
-] as const)('illustrates the three Holy Seitan edits in %s', (locale, labels, descriptions) => {
+  [
+    'es',
+    ['Servidor MCP', 'Patatas congeladas', 'Versión desfasada'],
+    ['PostgreSQL', 'identificador', 'se rechaza'],
+  ],
+  [
+    'en',
+    ['MCP server', 'Frozen chips', 'Stale version'],
+    ['PostgreSQL', 'proposal ID', 'rejected'],
+  ],
+] as const)('illustrates the Holy Seitan editing flow in %s', (locale, labels, descriptions) => {
   const { container } = render(
     <div>
       {labels.map((label, step) => (

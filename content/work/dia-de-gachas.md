@@ -63,9 +63,6 @@ sources:
   - url: https://github.com/danilopgon/dia-gachas/pull/35
     es: 'Lectura de la última copia'
     en: 'Reading the latest snapshot'
-  - url: https://github.com/danilopgon/dia-gachas/issues/41
-    es: 'Ilustraciones previstas'
-    en: 'Planned illustrations'
 title:
   es: '¿Hace día de gachas en tu pueblo?'
   en: 'Is it gachas weather in your town?'
@@ -92,9 +89,9 @@ caption:
 
 Las gachas manchegas se hacen con harina de almortas y apetecen cuando hace frío. Con Día de Gachas puedes consultar el parte antes de ir a por harina.
 
-Para estimar la temperatura a la hora de comer hago la media entre las doce y las seis de la tarde. Con 12 °C sumas dos puntos, con un 60 % de probabilidad de lluvia otros dos y con el cielo cubierto dos más. Con cinco ya puedes ir sacando el perol.
+Para estimar la temperatura a la hora de comer hago la media entre las doce y las seis de la tarde. Con 12 °C sumas dos puntos, con un 60 % de probabilidad de lluvia otros dos y con el cielo cubierto dos más. A partir de cinco puede salir el mensaje "¡Día de gachas confirmado! Saca el perol".
 
-Si a esos mismos 12 °C hace sol y no va a llover, te quedas con un punto. Si haces gachas, es por vicio.
+Si a esos mismos 12 °C hace sol y no va a llover, te quedas con un punto. Ahí la web te dice "Si las haces es por vicio, no por clima".
 
 ## El tiempo se ve en el paisaje
 
@@ -102,7 +99,7 @@ Al escribir la tercera letra, el navegador descarga los 8.122 municipios en 79 K
 
 En vez de poner un icono del tiempo, hice que cambiara el paisaje. La temperatura determina el color. El estado del cielo decide si llueve o nieva y la probabilidad de precipitación regula la intensidad.
 
-El botón Parar el cielo detiene la animación y recuerda tu elección. Si tienes activado el movimiento reducido, la tormenta aparece sin animación ni relámpagos.
+El botón "Parar el cielo" detiene la animación y recuerda tu elección. Si tienes activado el movimiento reducido, la tormenta aparece sin animación ni relámpagos.
 
 ## En Madrid sí funcionaba
 
@@ -120,19 +117,15 @@ Ahora compruebo primero cuándo elaboró AEMET el parte. Si se repite, conservo 
 
 AEMET suele publicar por la tarde. Con el aviso a las seis horas, por la mañana ya marcaba como antiguo el último parte disponible. Ahora aviso a partir de las 30 horas. Si supera las 48 o falta la previsión de hoy para tu pueblo, la API devuelve un 503.
 
-## El próximo cambio de paisaje
-
-Quiero darle más textura al paisaje con tintas de risografía y trazos de cera. De momento sigue en la web la ilustración original.
-
 # en
 
 ## Six points and a cooking pot
 
 Gachas manchegas is a hearty dish from La Mancha made with grass pea flour. It’s cold-weather food, so I built a forecast you can check before going out for flour.
 
-I average the noon and 6 pm forecasts to estimate the lunchtime temperature. At 12 °C you get two points. A 60% chance of rain adds two more, as does an overcast sky. Five points is enough to get the pot out.
+I average the noon and 6 pm forecasts to estimate the lunchtime temperature. At 12 °C you get two points. A 60% chance of rain adds two more, as does an overcast sky. At five points you might get the Spanish equivalent of "Definitely a gachas day! Get the pot out."
 
-At the same 12 °C under clear, dry skies, you get one point. If you’re making gachas today, it’s because you fancy them.
+At the same 12 °C under clear, dry skies, you get one point. The verdict translates roughly as "You just fancy gachas. You can’t blame the weather."
 
 ## Reading the weather in the landscape
 
@@ -140,7 +133,7 @@ After you type three letters, the browser downloads all 8,122 municipalities in 
 
 I used the landscape itself as the weather icon. Temperature sets the colours. Sky conditions determine whether it rains or snows, and the chance of precipitation controls the intensity.
 
-The Parar el cielo button freezes the sky and remembers your choice. If your device is set to reduce motion, even a thunderstorm appears as a still scene with no lightning flashes.
+The "Parar el cielo" button freezes the sky and remembers your choice. If your device is set to reduce motion, even a thunderstorm appears as a still scene with no lightning flashes.
 
 ## Madrid worked
 
@@ -157,7 +150,3 @@ Three updates failed in a row one night. AEMET kept sending the previous afterno
 I now check when AEMET issued the forecast. If it’s a repeat, I keep the existing copy and its timestamp. A replacement needs valid forecasts for today and tomorrow for at least 99% of the towns in the catalogue.
 
 AEMET usually publishes in the afternoon. My six-hour warning meant the latest forecast looked stale every morning. I now warn at 30 hours. If the forecast is more than 48 hours old or today’s data for your town is missing, the API returns HTTP 503.
-
-## A new look for the landscape
-
-I’d like to add texture to the landscape with risograph inks and wax crayon. The original illustration is still on the site.

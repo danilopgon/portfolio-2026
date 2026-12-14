@@ -57,8 +57,8 @@ teaser:
   es: 'Una aplicación de escritorio que distribuye los diseños de un pedido en planchas de impresión textil.'
   en: 'A desktop app that arranges artwork on sheets of transfer film for textile printing.'
 summary:
-  es: 'Dejé DTFetris a medias para dar prioridad a otros proyectos personales. Cuando me tocó preparar un pedido con ocho referencias y dos colores, volví a encontrarme con el problema que quería resolver.'
-  en: 'I’d put DTFetris aside to work on other personal projects. Then I had to lay out an order with eight product codes in two colours, and there was the problem I’d been trying to solve.'
+  es: 'Hice DTFetris para la tienda de ropa laboral de mi madre. Indico qué diseños hay que imprimir y la aplicación los reparte entre las planchas y comprueba que no se solapen.'
+  en: 'I built DTFetris for my mother’s workwear shop. I tell it which designs to print and it lays them out on sheets of transfer film, checking for overlaps.'
 role:
   es: 'Desarrollo del motor de composición y la exportación'
   en: 'Layout engine and export development'
@@ -74,11 +74,13 @@ caption:
 
 ## Colocar los diseños a mano
 
-En El Rincón del Trabajador distribuíamos los diseños a mano sobre las planchas de impresión textil. Hice DTFetris para que bastara con indicar cuántas copias quería de cada diseño, el tamaño máximo y si podía girarlo.
+En El Rincón del Trabajador, la tienda de mi madre, colocábamos los diseños a mano en Photopea. El 25 de octubre de 2026 me tocó repartir 44 piezas de ocho referencias y dos colores en planchas de 60 × 100 cm. Había detalles de 4 × 4 cm y diseños de espalda de 26 × 20 cm.
 
-Al principio, si pedía un logotipo de hasta 20 × 20 cm, la aplicación reservaba todo el cuadrado. Un logo el doble de ancho que de alto dejaba la mitad vacía. Ahora calculo lo que ocupa el dibujo y puedo colocar otra pieza en los 20 × 10 cm que sobran.
+En mi primera distribución se solapaban varias piezas y no podía mandarla a imprimir. Ese pedido me hizo retomar DTFetris, que había dejado a medias para dedicarme a otros proyectos personales.
 
-El proveedor redujo el ancho útil de 60 a 58 cm. En un pedido, varias piezas finas quedaron pegadas al borde. Hice configurables tanto el margen como la separación entre piezas. Los trabajos nuevos parten de 10 y 3 mm respectivamente. Los antiguos conservan su margen original, incluso si era cero.
+Separé el tamaño del archivo en píxeles de las medidas que necesitaba en la prenda. Para cada diseño indico el tamaño máximo en centímetros, el número de copias y si se puede girar.
+
+Más adelante, el proveedor redujo el ancho útil de 60 a 58 cm. En un pedido, varias piezas finas quedaron pegadas al borde. Hice configurables tanto el margen como la separación entre piezas. Los trabajos nuevos parten de 10 y 3 mm respectivamente. Los antiguos conservan su margen original, incluso si era cero.
 
 ## Antes de abrir otra plancha
 
@@ -92,7 +94,9 @@ El resultado se puede reproducir aunque cambie el orden de entrada. Una pieza bi
 
 ## Medir el PNG que llega a imprenta
 
-Al exportar, la aplicación comprueba de nuevo que ninguna pieza invade el margen y genera un PNG por plancha a 300 ppp. Para un encargo real se configuraron 20 mm de margen y 13 mm entre piezas. Al medir los tres PNG, el borde libre más estrecho era de 20 mm.
+Antes de generar un PNG por plancha a 300 ppp, compruebo por código las medidas y el giro de cada pieza. La exportación se bloquea si dos piezas se solapan, quedan demasiado juntas o invaden el margen.
+
+En una comprobación con archivos de un encargo real se usaron 20 mm de margen y 13 mm entre piezas. Al medir los tres PNG, el borde libre más estrecho era de 20 mm.
 
 Al ampliar un SVG, el espacio transparente alrededor del dibujo podía falsear la medida. Ahora mido los SVG nuevos a un mínimo de 4700 píxeles en el lado largo. Para actualizar los antiguos hay que volver a importarlos.
 
@@ -102,21 +106,23 @@ En la prueba con un dibujo de 17 cm, el error máximo fue de un píxel por borde
 
 Conecté el motor a un servidor MCP local. Ahora puedo pedirle a un agente de IA veinte copias de un logo de hasta 10 × 8 cm. Si solo le paso la imagen, tiene que preguntarme las medidas de impresión.
 
-El agente guarda el pedido en JSON. Puedo abrirlo en la aplicación de escritorio y revisar las planchas antes de exportarlas.
+El agente puede guardar el pedido en JSON. Puedo abrirlo en la aplicación de escritorio y revisar las planchas antes de exportarlas.
 
 ## Revisar el pedido en el taller
 
-Quiero probar con un taller si la vista previa ayuda a detectar errores de tamaño, cantidad o giro en los pedidos preparados por distintos modelos. Para revisarlos en el navegador, primero tengo que separar el motor de Rust de la aplicación de escritorio.
+Quiero probar una interfaz web con un taller para ver si la vista previa ayuda a detectar errores de tamaño, cantidad o giro en los pedidos preparados por distintos modelos. Para revisarlos en el navegador, primero tengo que separar el motor de Rust de la aplicación de escritorio.
 
 # en
 
 ## Laying out the artwork by hand
 
-At El Rincón del Trabajador we laid out designs on transfer film by hand. I built DTFetris so I could just enter the quantity and maximum size of each design and say whether it could rotate.
+At El Rincón del Trabajador, my mother’s shop, we arranged the artwork by hand in Photopea. On 25 October 2026 I had 44 pieces to fit on 60 × 100 cm sheets. The order covered eight product codes in two colours, from 4 × 4 cm details to 26 × 20 cm back prints.
 
-The first version reserved a full 20 × 20 cm square for a logo that could be up to that size. A logo twice as wide as it is tall left half the square empty. Measuring the artwork itself freed up another 20 × 10 cm.
+Some pieces overlapped in the first layout. I couldn’t send it to print. I’d put DTFetris aside for other personal projects, and here I was doing the job I’d wanted to automate.
 
-The supplier cut the usable width from 60 to 58 cm. On one order, several narrow pieces ended up right against the edge. I made the margins and gaps adjustable. New jobs start with a 10 mm margin and 3 mm gaps. Older jobs keep their original margins, including zero.
+When I picked it up again, I separated the image size in pixels from the size I needed on the garment. For each design I specify the maximum dimensions in centimetres, the number of copies and whether it can rotate.
+
+The supplier later cut the usable width from 60 to 58 cm. On one order, several narrow pieces ended up right against the edge. I made the margins and gaps adjustable. New jobs start with a 10 mm margin and 3 mm gaps. Older jobs keep their original margins, including zero.
 
 ## Before opening another sheet
 
@@ -130,7 +136,9 @@ Changing the input order produces the same layout. A snug fit now can leave an a
 
 ## Measuring the file that goes to print
 
-On export, the app checks again that every piece clears the margin and writes one PNG per sheet at 300 dpi. One order called for a 20 mm margin and 13 mm between pieces. Across the three exported PNGs, the narrowest clear border measured 20 mm.
+Before writing a 300 dpi PNG for each sheet, the exporter checks each piece’s dimensions and rotation. It stops if pieces overlap, sit too close together or cross the margin.
+
+I checked files from an order with a 20 mm margin and 13 mm between pieces. Across the three exported PNGs, the narrowest clear border measured 20 mm.
 
 Transparent padding could throw off the measurements when scaling an SVG. I now measure new imports at a minimum of 4,700 pixels on the long side. Older files need reimporting.
 
@@ -144,4 +152,4 @@ The agent can save the order as JSON so I can check the sheets in the desktop ap
 
 ## Reviewing the order at the print shop
 
-I want to work with a print shop to see whether a preview helps catch errors in size, quantity or rotation across orders prepared by different models. To make that review work in a browser, I first need to separate the Rust engine from the desktop app.
+I’m planning a web pilot with a print shop to see whether a preview helps catch errors in size, quantity or rotation across orders prepared by different models. To make that review work in a browser, I first need to separate the Rust engine from the desktop app.

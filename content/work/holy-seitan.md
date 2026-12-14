@@ -46,17 +46,17 @@ title:
   es: 'Nuestro recetario vegano después de Notion'
   en: 'Moving our vegan cookbook out of Notion'
 teaser:
-  es: 'María y yo guardamos aquí las recetas que cocinamos y los cambios que queremos repetir.'
-  en: 'María and I keep our recipes here, along with the changes we want to make again.'
+  es: 'Nuestro recetario vegano. Lo consultamos en la cocina y lo editamos desde ChatGPT.'
+  en: 'Our vegan cookbook. We use it in the kitchen and edit it through ChatGPT.'
 summary:
-  es: 'Si hoy comemos cuatro en vez de dos, necesito el doble de ingredientes. Si el crumble queda mejor con menos azúcar, quiero acordarme la próxima vez. En Holy Seitan puedo hacer las dos cosas sin perder la receta original.'
-  en: 'Cooking for four instead of two means doubling the ingredients for one meal. If the crumble tastes better with less sugar, I want to remember that next time. Holy Seitan lets us do both and keep the original recipe.'
+  es: 'María y yo usamos Holy Seitan a diario. Cuando cambiamos algo al cocinar, puedo pedírselo a ChatGPT y revisar cómo quedaría la receta antes de guardarla.'
+  en: 'María and I use Holy Seitan every day. When we change something in the kitchen, I can ask ChatGPT to update the recipe and check the edit before saving it.'
 role:
   es: 'Desarrollo del recetario y la integración MCP'
   en: 'Cookbook development and MCP integration'
 status:
-  es: 'Creación y edición probadas en local'
-  en: 'Creation and editing tested locally'
+  es: 'En uso · Edición desde la web y ChatGPT'
+  en: 'In use · Editing on the web and in ChatGPT'
 caption:
   es: 'Portada del recetario.'
   en: 'Cookbook homepage.'
@@ -66,74 +66,70 @@ caption:
 
 ## Cocinar con la receta a la vista
 
-Cuando María llegó al límite del plan gratuito de Notion, montamos Holy Seitan para guardar nuestras recetas veganas. En la cocina podemos dejar la pantalla encendida con los ingredientes a la vista mientras seguimos los pasos.
+Cuando María llegó al límite del plan gratuito de Notion, montamos nuestro propio recetario vegano. En la cocina dejamos la pantalla encendida con los ingredientes a la vista mientras seguimos los pasos.
 
-El botón ×2 recalcula las cantidades solo para esa comida. Para cambiar el azúcar del crumble de pera de 20 a 15 g, edito la receta.
+El 12 de diciembre de 2026 quise simplificar nuestro plato de kebab. Suelo hacer las patatas en la freidora de aire a 190 °C durante 18 minutos. Si añadía el seitán en los últimos minutos, solo tendría que usar la olla para el arroz. Le pedí a ChatGPT que actualizara la receta.
 
-Además del editor de la web, conecté el recetario por MCP a Claude y ChatGPT. Desde el chat puedo revisar una propuesta antes de guardarla.
+## Las patatas eran congeladas
 
-## El azúcar del relleno y el de la cobertura
+Al leer la propuesta vi que ChatGPT daba por hecho que usábamos patatas frescas. En casa usamos las congeladas de bolsa. Lo aclaré, mantuve los 18 minutos y pedí que aplicara el cambio.
 
-La vista previa me enseña qué ingredientes cambian y cómo quedan los pasos afectados.
+Conecté el recetario a ChatGPT mediante MCP. Puedo comparar los ingredientes y los pasos antes y después de cada cambio. La simulación del crumble muestra cómo se vería una corrección de 20 a 15 g de azúcar.
 
-Si «añade el azúcar» aparece dos veces, el agente tiene que indicar más texto para distinguir el relleno de la cobertura.
+El servidor comprueba que lo que va a guardar coincide con la propuesta. Si cambia una cantidad, exige otra propuesta. Para que el agente espere mi aprobación sigo dependiendo de que respete las instrucciones.
 
-El servidor solo guarda los cambios de la propuesta que revisé. Si varía la cantidad, exige una propuesta nueva. Que el agente espere mi aprobación sigue dependiendo de que respete las instrucciones.
+## Al final eran los tropezones
 
-## Dos personas editando la misma receta
+Al día siguiente, después de hacer gachas, pedí ajustar la harina y el agua. Luego reconsideré las raciones. Durante la conversación caí en que había echado demasiados tropezones a la sartén. Pedí volver a las cantidades originales y cambiar la preparación para servirlos aparte.
 
-Si María corrige la temperatura del horno mientras reviso el azúcar, mi propuesta queda desfasada. El servidor bloquea el guardado hasta que revise el cambio sobre la última versión.
+Lo hice con nuevas ediciones en el chat. También puedo recuperar una versión anterior desde el historial de PostgreSQL sin perder las intermedias. Si María guarda un cambio mientras tengo una propuesta abierta, tengo que pedir otra sobre la receta actualizada.
 
-PostgreSQL guarda el historial de ambos editores. Volver a los 20 g crea una versión nueva y conserva las intermedias.
+## Los vasos de agua que no cambiaban
 
-## Los 20 gramos del paso tres
+Al revisar las gachas el día anterior había visto que, al cambiar las raciones, los vasos de agua escritos en los pasos seguían siendo los mismos. El multiplicador solo recalcula las cantidades de la lista de ingredientes.
 
-El tercer paso del crumble repetía los 20 g de azúcar moreno de la lista de ingredientes. Si duplicábamos solo la lista de ingredientes, la lista diría 40 g y el paso seguiría diciendo 20.
+Ya me había pasado al separar los ingredientes del texto de las recetas. Al pulsar ×2, el crumble pasaba a llevar 40 g de azúcar moreno, pero el tercer paso seguía pidiendo 20 g. Dejé la cantidad solo en la lista. En la sopa de tomate tuve que añadir los 250 ml de agua y el bote de nata vegetal que solo aparecían en el paso cinco.
 
-Separé los ingredientes del texto en Markdown y dejé «el azúcar moreno» en la preparación. En la sopa de tomate pasaba lo contrario. Los 250 ml de agua y el bote de nata vegetal aparecían únicamente en el paso cinco. Hubo que incorporarlos a la lista para que también cambiaran con las raciones.
+De las 27 recetas que migré en octubre de 2026, pude separar los ingredientes de 16 automáticamente. Revisé las otras 11 a mano.
 
-En octubre de 2026 migré 27 recetas. Pude separar los ingredientes de 16 automáticamente y tuve que revisar las otras 11.
+## Permisos de edición
 
-## Quién puede guardar una receta
+Supabase aplica los mismos permisos en la web y en el chat. El agente solo puede guardar cambios con una cuenta que tenga permiso de edición.
 
-Supabase aplica los mismos permisos en el chat y en la web. El agente solo puede guardar si la cuenta conectada tiene permiso de edición.
-
-Las 29 pruebas de extremo a extremo pasaron en local. Falta comprobar el flujo en el servidor desplegado.
+Uso la edición desde ChatGPT con nuestras recetas. Las 29 comprobaciones automatizadas pasaron en local. Aún no he verificado todos los flujos en producción.
 
 # en
 
 ## Keeping the recipe in view
 
-When María hit the limit on Notion’s free plan, we built Holy Seitan for our vegan recipes. In the kitchen we can keep the screen awake and see the ingredients alongside the instructions.
+When María hit the limit on Notion’s free plan, we built our own vegan cookbook. We can keep the screen awake in the kitchen and see the ingredients alongside the steps.
 
-Tapping ×2 scales the quantities for one meal. To cut the sugar in the pear crumble from 20 to 15 g permanently, I edit the recipe.
+On 12 December 2026 I wanted to simplify our seitan kebab plate. I usually air-fry the chips for 18 minutes at 190 °C. If I added the seitan for the last few minutes, the only thing I’d need a pan for was the rice. I asked ChatGPT to update the recipe.
 
-I also connected the cookbook to Claude and ChatGPT via MCP. I can now review a proposed edit in chat before saving it.
+## We use frozen chips
 
-## Sugar in the filling and the topping
+Reading the proposed edit, I noticed ChatGPT had assumed we were starting with fresh potatoes. We use frozen chips straight from the bag. I corrected that, kept the 18 minutes and asked it to apply the change.
 
-The preview shows which ingredients change and the revised instructions alongside the originals.
+I connected ChatGPT to our cookbook via MCP so I can compare the ingredients and instructions before and after each edit. The crumble simulation shows what I’d see if I cut the sugar from 20 to 15 g.
 
-If “add the sugar” appears twice, the agent has to supply enough context to distinguish the filling from the topping.
+The server checks that the edit matches the proposal. A change in quantity requires a new proposal. I still rely on the agent to follow instructions and wait for my approval.
 
-The server checks the edit against the proposal. Changing the quantity requires a new proposal. I still rely on the agent to wait for my approval.
+## It was the toppings
 
-## Two cooks editing the same recipe
+The next day, after making gachas, I asked to adjust the flour and water. Then I reconsidered the serving count. As we went back and forth, I realised I’d mixed too many toppings into the pan. I asked ChatGPT to put the quantities back and change the instructions to serve the toppings on the side.
 
-If María corrects the oven temperature while I’m reviewing the sugar, my proposal is out of date. The server blocks the save until I review the change against the latest version.
+I made those edits in chat. I can also restore an earlier version from the PostgreSQL history without losing the intervening edits. If María saves a change while I have a proposal open, I need a fresh proposal based on the updated recipe.
 
-PostgreSQL keeps a history of edits from both sources. Restoring the 20 g version creates a new entry and preserves the intervening edits.
+## The glasses of water stayed the same
 
-## The 20 grams in step three
+The day before, I’d noticed that changing the servings for gachas left the number of glasses of water in the instructions untouched. The multiplier only scales quantities in the ingredient list.
 
-Step three of the pear crumble repeated the 20 g of brown sugar from the ingredient list. Double the list alone and it would say 40 g while the instructions still said 20.
+I’d run into this when I separated ingredients from the recipe text. Tapping ×2 doubled the brown sugar in the crumble to 40 g, but step three still called for 20 g. I kept the quantity in the list alone. For tomato soup, I had to add the 250 ml of water and the carton of plant-based cream that appeared only in step five.
 
-I moved the ingredients out of the Markdown and left “the brown sugar” in the instructions. The tomato soup had the opposite problem. The 250 ml of water and the carton of plant-based cream appeared only in step five. Both had to go on the list so they would scale with the servings.
+I migrated 27 recipes in October 2026. I could extract ingredients automatically for 16 and reviewed the other 11 by hand.
 
-In October 2026 I migrated 27 recipes. I could extract ingredients automatically for 16. The other 11 needed review.
+## Editing permissions
 
-## Who can save a recipe?
+Supabase applies the same permissions on the web and in chat. The agent can only save changes through an account with editing rights.
 
-Supabase enforces the same permissions in chat and on the web. The agent can only save changes if the connected account has editing rights.
-
-All 29 end-to-end tests passed locally. I still need to verify the workflow on the deployed server.
+I use ChatGPT to edit our own recipes. All 29 automated checks passed locally. I haven’t verified every workflow in production yet.

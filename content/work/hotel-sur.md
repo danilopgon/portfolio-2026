@@ -16,10 +16,8 @@ teaser:
   es: 'Cómo convertí la portada del disco de mi banda en una escena de tres planos.'
   en: 'How I turned my band’s album cover into a scene with three moving layers.'
 summary:
-  {
-    'es': 'Para presentar Sobre La Gravedad (Parte 1), llevé la portada del disco a la web de mi banda. Desde esa primera pantalla se puede escuchar el disco o seguir explorando la discografía.',
-    'en': 'I brought the cover of Sobre La Gravedad (Parte 1) to my band’s website. From that first screen, listeners can open the record or scroll through our back catalogue.',
-  }
+  es: 'Para presentar Sobre La Gravedad (Parte 1), llevé la portada del disco de mi banda a la web. Quería que al bajar hacia la discografía la esfera pareciera acercarse a quien mira.'
+  en: 'I brought the cover of my band’s record Sobre La Gravedad (Parte 1) to our website. I wanted the sphere to come towards you as you scrolled down to the rest of our music.'
 role: { 'es': 'Desarrollo web y animación', 'en': 'Web development and motion' }
 status: { 'es': 'Publicada', 'en': 'Live' }
 caption:
@@ -66,13 +64,11 @@ sources:
 
 Hotel Sur es mi banda de rock y electrónica de Tarancón (Cuenca). Al entrar en nuestra web se ve la esfera suspendida sobre el paisaje de la portada. Debajo del título dejé el botón para escuchar el disco en Spotify.
 
-Al bajar por la página se pasa de la portada a la discografía. Ahí es donde quería que se notara la profundidad del paisaje.
-
 ## Separar la esfera del paisaje
 
 En una versión anterior animé la portada entera. Al acercar la imagen, la esfera y el paisaje crecían a la vez. Podía cambiar el encuadre, pero la distancia entre ambos parecía siempre la misma.
 
-Dividí la escena en tres imágenes WebP. Ahora, al bajar por la página, la esfera crece mientras el paisaje se aleja. Las nubes pasan por delante y el título sube. El fondo también se desplaza un poco en vertical. La sensación de profundidad viene de la diferencia entre esos movimientos.
+Dividí la escena en tres imágenes WebP. Ahora, al bajar por la página, la esfera crece mientras el paisaje se aleja. Las nubes pasan por delante y el título sube. El fondo también se desplaza un poco en vertical.
 
 GSAP vincula la animación al recorrido de la página. Si vuelves hacia arriba, la escena se recompone. Separar las capas me obligó a ajustar el encuadre para pantallas estrechas. En móvil la esfera llega al 170 % de su tamaño inicial y en escritorio al 130 %.
 
@@ -86,13 +82,11 @@ Con la preferencia de movimiento reducido, la portada conserva las capas superpu
 
 Hotel Sur is my rock and electronic band from Tarancón, Spain. Our site opens on the sphere floating above the landscape from the album cover. I put a link to the record on Spotify just below the title.
 
-As you scroll down, the cover gives way to the rest of our discography. That’s where I wanted you to get a sense of the depth of the landscape.
-
 ## Lifting the sphere off the landscape
 
 In an earlier version I animated the whole cover as one image. Zooming in made the sphere and the landscape grow together. I could change the framing, but the distance between them always seemed the same.
 
-I split the scene into three WebP images. As you scroll down, the sphere grows while the landscape recedes. Clouds pass in front and the title rises. The background moves a little vertically too. The difference between those movements gives the scene its depth.
+I split the scene into three WebP images. As you scroll down, the sphere grows while the landscape recedes. Clouds pass in front and the title rises. The background moves a little vertically too.
 
 GSAP ties the animation to scroll position. Scroll back up and the cover comes together again. Separating the layers meant adjusting the framing for narrow screens. The sphere reaches 170% of its starting size on mobile and 130% on desktop.
 

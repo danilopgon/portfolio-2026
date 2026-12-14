@@ -12,6 +12,9 @@ image: /images/projects/dia-de-gachas-screen.webp
 repo: https://github.com/danilopgon/dia-gachas
 demo: https://diadegachas.danilopgon.com/
 sources:
+  - url: https://github.com/danilopgon/dia-gachas/issues/22
+    es: Diagnóstico de las consultas sin caché
+    en: Investigating uncached requests
   - url: https://github.com/danilopgon/dia-gachas/blob/7bb78ceb9aa28696f7e92ce1b80ded3667f8a6c7/README.md
     es: 'Frecuencia de actualización'
     en: 'Update schedule'
@@ -76,8 +79,8 @@ role:
   es: 'Desarrollo del buscador, la vista de resultados y la API meteorológica'
   en: 'Development of town search, the results page and the weather API'
 status:
-  es: 'Railway · coste medido en octubre de 2026'
-  en: 'Railway · usage measured in October 2026'
+  es: 'Publicada · Previsiones de AEMET'
+  en: 'Live · Forecasts from AEMET'
 caption:
   es: 'Vista de la aplicación Día de Gachas'
   en: 'Día de Gachas app preview'
@@ -101,19 +104,21 @@ En vez de poner un icono del tiempo, hice que cambiara el paisaje. La temperatur
 
 «Parar el cielo» deja la escena quieta y recuerda tu elección. Si ya has pedido menos movimiento en el dispositivo, la tormenta aparece sin animación ni relámpagos.
 
-## Por qué fallaba la actualización de madrugada
+## En Madrid sí funcionaba
 
-Al principio, cada consulta dependía de que AEMET respondiera en ese momento. Ahora una tarea en Railway descarga la previsión de todos los municipios cada tres horas y la API sirve la última copia válida.
+El 21 de septiembre de 2026 investigué lo que parecía un problema de CORS. Madrid devolvía un 200. Al buscar otros municipios recibía un 502 en unos 200 milisegundos.
 
-Una madrugada fallaron tres descargas seguidas. AEMET seguía enviando el fichero de la tarde anterior. Al cambiar de fecha, el tercer día del fichero pasó a ser mañana y le faltaban temperaturas por horas. La web siguió funcionando con la copia anterior.
+Tenía la previsión de Madrid en caché. Cuando faltaba la de un pueblo, mi API hacía dos peticiones seguidas a AEMET. Eso me llevó a investigar sus límites de uso. Dejé el diagnóstico en la issue #22.
 
-También avisaba demasiado pronto. AEMET suele actualizar el fichero por la tarde y a las seis horas ya marcaba los datos como antiguos.
+Separé la consulta del parte de su actualización. Ahora una tarea de Railway descarga cada tres horas la previsión de toda España. Cuando buscas tu pueblo, la API lee la última copia válida.
 
-## Qué pasa si hoy no llega el parte
+## El parte de ayer a las seis de la mañana
 
-Ahora ignoro los ficheros repetidos sin reiniciar el contador. Para publicar uno nuevo exijo que cubra al menos el 99 % de los municipios previstos.
+Una madrugada fallaron tres actualizaciones seguidas. AEMET seguía entregando el fichero de la tarde anterior. Al pasar la medianoche, la previsión para mañana estaba en el tercer día del fichero, que ya no incluía temperaturas por horas. Mi validador lo rechazaba, aunque la copia anterior todavía servía para consultar el tiempo de hoy.
 
-A partir de las 30 horas muestro un aviso. Si la previsión supera las 48 horas o falta la de hoy para tu pueblo, la API devuelve un error 503.
+Ahora compruebo primero cuándo elaboró AEMET el parte. Si se repite, conservo la copia y su fecha. Para sustituirla exijo previsiones válidas de hoy y mañana para al menos el 99 % de los municipios del catálogo.
+
+AEMET suele publicar por la tarde. Con el aviso a las seis horas, por la mañana ya marcaba como antiguo el último parte disponible. Ahora aviso a partir de las 30 horas. Si supera las 48 o falta la previsión de hoy para tu pueblo, la API devuelve un 503.
 
 ## El próximo cambio de paisaje
 
@@ -137,19 +142,21 @@ I used the landscape itself as the weather icon. Temperature sets the colours. S
 
 The “Parar el cielo” control freezes the sky and remembers your choice. If your device is set to reduce motion, even a thunderstorm appears as a still scene with no lightning flashes.
 
-## Why the overnight updates failed
+## Madrid worked
 
-Every lookup used to depend on AEMET responding immediately. Now a job on Railway fetches the national forecast every three hours and the API serves the last valid copy.
+On 21 September 2026 I investigated what looked like a CORS issue. Madrid returned HTTP 200. Other towns gave me a 502 in about 200 milliseconds.
 
-Three overnight updates failed in a row. AEMET kept sending the previous afternoon’s file. After midnight its third day became tomorrow, but lacked hourly temperatures. The site kept serving the previous copy.
+I had Madrid’s forecast in the cache. On a cache miss, my API made two consecutive requests to AEMET. That led me to look into the agency’s rate limits. I wrote up the diagnosis in issue #22.
 
-I was also warning people too early. AEMET usually updates the file once each afternoon, and I was flagging it as old after six hours.
+I moved updates out of the request path. A scheduled job on Railway now downloads a nationwide forecast every three hours. When you look up your town, the API reads the last valid copy.
 
-## What if today’s forecast never arrives?
+## Yesterday’s forecast at six in the morning
 
-I now skip duplicate files without resetting the clock. A new file has to cover at least 99% of the expected municipalities.
+Three updates failed in a row one night. AEMET kept sending the previous afternoon’s file. After midnight the third day in that file was now tomorrow, and it lacked hourly temperatures. My validator rejected the file. The previous copy still covered today.
 
-A warning appears after 30 hours. If the forecast is more than 48 hours old or today’s data for your town is missing, the API returns HTTP 503.
+I now check when AEMET issued the forecast. If it’s a repeat, I keep the existing copy and its timestamp. A replacement needs valid forecasts for today and tomorrow for at least 99% of the towns in the catalogue.
+
+AEMET usually publishes in the afternoon. My six-hour warning meant the latest forecast looked stale every morning. I now warn at 30 hours. If the forecast is more than 48 hours old or today’s data for your town is missing, the API returns HTTP 503.
 
 ## A new look for the landscape
 

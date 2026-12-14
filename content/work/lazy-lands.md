@@ -20,10 +20,8 @@ teaser:
   es: 'La IA propone recuerdos. Quien dirige la partida decide cuáles pasan a la historia.'
   en: 'AI suggests memories. The Dungeon Master decides which ones become part of the story.'
 summary:
-  {
-    'es': 'Al resumir varias sesiones de una campaña es fácil perder un detalle que cambia la siguiente partida. En Lazy Lands, quien dirige el juego puede guardar esos detalles y usarlos para preparar nuevas escenas.',
-    'en': 'A campaign recap can easily leave out a detail that changes the next game. Lazy Lands lets Dungeon Masters save those details and use them to plan scenes.',
-  }
+  es: 'Juego a Dungeons & Dragons y también dirijo partidas. Empecé Lazy Lands para generar aventuras de una sola sesión. Al pasar a campañas de varios meses, necesitaba recordar qué había hecho el grupo y qué seguía pendiente.'
+  en: 'I play Dungeons & Dragons and run games too. I started Lazy Lands as a one-shot generator. Once I expanded it to campaigns lasting months, I needed a way to track what the party had done and what they still owed people.'
 role: { 'es': 'Desarrollo de producto y API', 'en': 'Product and API development' }
 status: { 'es': 'Beta abierta', 'en': 'Open beta' }
 caption: { 'es': 'Vista de campaña en Lazy Lands', 'en': 'Campaign view in Lazy Lands' }
@@ -62,7 +60,11 @@ sources:
 
 # es
 
-## Una deuda en el puerto
+## De una aventura a una campaña
+
+En octubre de 2025 preparaba una partida de Sombras sobre Phandalin. Estaba ajustando los encuentros para seis personajes de nivel tres con las reglas de 2024. Al mes siguiente ya exploraba cómo generar aventuras autoconclusivas.
+
+En junio de 2026 trabajaba en la gestión de campañas, personajes y cronologías. Para preparar la siguiente partida, a veces importaba más una promesa de hacía cuatro sesiones que el resumen de la última.
 
 En una campaña ficticia, una contrabandista consigue un barco para el grupo a cambio de que liberen a su hermana. Cuatro partidas después vuelven al puerto y la hermana sigue en la cárcel.
 
@@ -70,7 +72,7 @@ Si el resumen solo dice que consiguieron un barco, se pierde la deuda.
 
 ## La revisión al terminar la partida
 
-Pensé en buscar por significado en las notas o crear un grafo de relaciones entre personajes. En ambos casos alguien tendría que distinguir la fuga que había preparado de lo que ocurrió en la mesa.
+Para la primera versión descarté la búsqueda semántica y un grafo de relaciones entre personajes por el trabajo que suponían. En ambos casos alguien tendría que distinguir la fuga que había preparado de lo que ocurrió en la mesa.
 
 Por eso añadí una revisión al final de cada sesión. La IA propone qué guardar y quien dirige puede aceptarlo, descartarlo o corregir «liberaron a la hermana» por «prometieron liberarla».
 
@@ -78,7 +80,7 @@ Por eso añadí una revisión al final de cada sesión. La IA propone qué guard
 
 Con la promesa guardada, Lazy Lands puede sugerir que la contrabandista espere en el muelle. Esa escena solo podrá convertirse en un recuerdo cuando se registre la partida.
 
-El borrador enlaza las propuestas con los recuerdos que las inspiraron. La API rechaza las referencias que no figuran entre los recuerdos activos de esa partida.
+El borrador puede enlazar las propuestas con los recuerdos que las inspiraron. La API rechaza las referencias que no figuran entre los recuerdos activos de esa partida.
 
 ## Volver a una partida ya guardada
 
@@ -90,7 +92,11 @@ Lazy Lands está en beta abierta. Todavía no sé si revisar las sugerencias lle
 
 # en
 
-## A debt at the docks
+## From one-shots to campaigns
+
+In October 2025 I was preparing a game of Sombras sobre Phandalin, balancing encounters for six third-level characters under the 2024 rules. By November I was exploring how to generate one-shots.
+
+By June 2026 I was working on campaign management, characters and timelines. A promise made four sessions ago could matter more for planning the next game than a recap of the last session.
 
 In a fictional campaign, a smuggler gets the party a ship in exchange for her sister’s freedom. Four sessions later they return to port. Her sister is still in jail.
 
@@ -98,7 +104,7 @@ A recap that only mentions the ship leaves out the debt.
 
 ## Reviewing the session notes
 
-I considered semantic search and a graph of character relationships. Either way, someone still had to distinguish the planned jailbreak from what happened at the table.
+I ruled out semantic search and a character relationship graph for the first release because of the work involved. Either way, someone still had to distinguish the planned jailbreak from what happened at the table.
 
 I added a review at the end of each session. The DM can accept, dismiss or edit each AI suggestion. Here, “they freed her sister” becomes “they promised to free her”.
 

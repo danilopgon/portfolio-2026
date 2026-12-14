@@ -74,7 +74,7 @@ Si el resumen solo dice que consiguieron un barco, se pierde la deuda.
 
 Para la primera versión descarté la búsqueda semántica y un grafo de relaciones entre personajes por el trabajo que suponían. En ambos casos alguien tendría que distinguir la fuga que había preparado de lo que ocurrió en la mesa.
 
-Por eso añadí una revisión al final de cada sesión. La IA propone qué guardar y quien dirige puede aceptarlo, descartarlo o corregir «liberaron a la hermana» por «prometieron liberarla».
+Al terminar la sesión, la IA propone qué guardar. Quien dirige puede aceptar, descartar o corregir cada propuesta. En este ejemplo, si la IA da a la hermana por libre, puedo aclarar que el grupo solo prometió liberarla.
 
 ## De la promesa a la siguiente escena
 
@@ -106,7 +106,7 @@ A recap that only mentions the ship leaves out the debt.
 
 I ruled out semantic search and a character relationship graph for the first release because of the work involved. Either way, someone still had to distinguish the planned jailbreak from what happened at the table.
 
-I added a review at the end of each session. The DM can accept, dismiss or edit each AI suggestion. Here, “they freed her sister” becomes “they promised to free her”.
+At the end of each session, the DM can accept, dismiss or edit each AI suggestion. If the AI says the sister is free, I can correct the record. The party only promised to free her.
 
 ## From a promise to an opening scene
 

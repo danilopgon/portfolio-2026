@@ -116,69 +116,104 @@ function PrintSheet({ step, es }: { step: number; es: boolean }) {
 }
 
 function Recipe({ step, es }: { step: number; es: boolean }) {
-  const ingredient = es ? 'Azúcar moreno' : 'Brown sugar'
+  const chips = es ? 'Patatas' : 'Chips'
+  const seitan = es ? 'Seitán' : 'Seitan'
   return (
     <>
-      <g transform="translate(68 135)">
-        {[
-          [0, -34],
-          [-26, 9],
-          [26, 9],
-        ].map(([x, y]) => (
-          <g key={x} transform={`translate(${x} ${y})`} stroke="var(--black)" strokeWidth="2">
-            <path d="M-25 -14 0 -28 25 -14 0 0Z" />
-            <path d="M-25 -14 0 0V28L-25 14Z" className={styles.accent} />
-            <path d="M25 -14 0 0V28L25 14Z" className={styles.accent} opacity=".7" />
-          </g>
-        ))}
-      </g>
-      <text x="68" y="206" textAnchor="middle">
-        {ingredient}
-      </text>
       {step === 0 && (
         <>
-          <text x="145" y="101">
-            {es ? 'Cambiar a' : 'Change to'}
+          <text x="18" y="94" className={styles.title}>
+            190 °C
           </text>
-          <text x="143" y="164" className={styles.large} style={{ fontSize: 70 }}>
-            15 g
+          <text x="342" y="94" textAnchor="end" className={styles.title}>
+            18 min
           </text>
-          <path d="M144 178H325" stroke="var(--coral)" strokeWidth="3" />
-          <text x="145" y="203">
-            {es ? 'Sin guardar' : 'Unsaved'}
+          <rect x="18" y="110" width="324" height="42" rx="5" className={styles.accent} />
+          <text x="32" y="137" fill="var(--black)">
+            {chips}
+          </text>
+          <path d="M18 178H205l-7 -7m7 7-7 7" className={styles.guide} />
+          <rect x="218" y="157" width="124" height="42" rx="5" />
+          <text x="280" y="184" fill="var(--black)" textAnchor="middle">
+            {seitan}
+          </text>
+          <text x="18" y="254">
+            {es ? 'Freidora de aire' : 'Air fryer'}
           </text>
         </>
       )}
       {step === 1 && (
         <>
-          <text x="145" y="119" className={styles.large}>
-            − 20 g
+          <g
+            transform="translate(78 133)"
+            className={styles.line}
+            strokeWidth="3"
+            strokeLinecap="round"
+          >
+            {[0, 60, 120, 180, 240, 300].map((angle) => (
+              <path key={angle} transform={`rotate(${angle})`} d="M0 0V-48M-13-36L0-24 13-36" />
+            ))}
+          </g>
+          <text x="150" y="98">
+            {es ? 'Frescas' : 'Fresh'}
           </text>
-          <path d="M145 139H330" stroke="var(--dim)" />
-          <text x="145" y="190" className={styles.large} fill="var(--coral)">
-            + 15 g
+          <path d="M146 93H213" stroke="var(--coral)" strokeWidth="2" />
+          <text x="149" y="146" className={styles.title} fill="var(--coral)">
+            {es ? 'Congeladas' : 'Frozen'}
+          </text>
+          <text x="150" y="180">
+            18 min · 190 °C
+          </text>
+          <text x="18" y="254">
+            {es ? 'Patatas del kebab' : 'Chips for the kebab'}
           </text>
         </>
       )}
       {step === 2 && (
         <>
-          <path d="M153 94V178" className={styles.line} />
-          <circle cx="153" cy="94" r="6" stroke="currentColor" fill="var(--black)" />
-          <circle cx="153" cy="178" r="8" className={styles.accent} />
-          <text x="176" y="100">
-            v1 · 20 g
-          </text>
-          <text x="176" y="155">
-            {es ? 'Guardado' : 'Saved'}
-          </text>
-          <text x="175" y="197" className={styles.title}>
-            v2 · 15 g
+          <g transform="translate(101 136)">
+            <path
+              d="M-67 0h-15M67 0h15"
+              stroke="currentColor"
+              strokeWidth="9"
+              strokeLinecap="round"
+            />
+            <circle r="68" className={styles.line} strokeWidth="3" />
+            <circle r="59" />
+            <path
+              d="M-37-4Q-29-40 12-36M-21 32Q21 48 36 6"
+              fill="none"
+              stroke="var(--black)"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </g>
+          <path d="M195 136H233l-8-8m8 8-8 8" className={styles.line} strokeWidth="2" />
+          <circle cx="289" cy="136" r="44" className={styles.line} strokeWidth="2" />
+          {[
+            [274, 119],
+            [299, 117],
+            [286, 138],
+            [306, 144],
+            [269, 150],
+            [291, 161],
+          ].map(([x, y], i) => (
+            <rect
+              key={x}
+              x={x - 8}
+              y={y - 6}
+              width="16"
+              height="12"
+              rx="3"
+              transform={`rotate(${i * 35} ${x} ${y})`}
+              className={styles.accent}
+            />
+          ))}
+          <text x="18" y="254">
+            {es ? 'Tropezones aparte' : 'Toppings on the side'}
           </text>
         </>
       )}
-      <text x="18" y="254">
-        {es ? 'Crumble de pera' : 'Pear crumble'}
-      </text>
     </>
   )
 }
@@ -189,7 +224,7 @@ export default function ProcessFigure({ slug, locale, step }: Props) {
   if (!print && slug !== 'holy-seitan') return null
 
   const es = locale === 'es'
-  const simulation = es ? 'Simulación' : 'Simulation'
+  const simulation = print ? (es ? 'Simulación' : 'Simulation') : es ? 'Receta' : 'Recipe'
   const [title, description] = print
     ? [
         [
@@ -209,22 +244,22 @@ export default function ProcessFigure({ slug, locale, step }: Props) {
       ][step]
     : [
         [
-          es ? 'Propuesta' : 'Proposal',
+          es ? 'Plato de kebab' : 'Kebab plate',
           es
-            ? 'Usar 15 g de azúcar moreno en el crumble. Sin guardar.'
-            : 'Use 15 g of brown sugar in the crumble. Unsaved.',
+            ? 'Patatas en la freidora de aire durante 18 minutos a 190 °C. Añado el seitán al final.'
+            : 'Air-fry the chips for 18 minutes at 190 °C. Add seitan near the end.',
         ],
         [
-          es ? 'Cambios' : 'Changes',
+          es ? 'Corrección' : 'Correction',
           es
-            ? 'El azúcar moreno del crumble pasa de 20 a 15 g.'
-            : 'Brown sugar in the crumble changes from 20 to 15 g.',
+            ? 'Cambio las patatas frescas por congeladas y mantengo los 18 minutos a 190 °C.'
+            : 'Use frozen chips instead of fresh potatoes. Keep 18 minutes at 190 °C.',
         ],
         [
-          es ? 'Historial' : 'History',
+          'Gachas',
           es
-            ? 'La versión 2 guarda 15 g de azúcar moreno en el crumble. La primera conserva 20 g.'
-            : 'Version 2 saves 15 g of brown sugar in the crumble. Version 1 retains 20 g.',
+            ? 'Conservo las cantidades originales y sirvo los tropezones aparte.'
+            : 'Keep the original quantities and serve the toppings on the side.',
         ],
       ][step]
 

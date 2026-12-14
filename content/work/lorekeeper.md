@@ -85,7 +85,7 @@ La generación de vectores va después. Si falla, la nota sigue disponible para 
 
 ## La diferencia entre buscar por palabras y por significado
 
-En una prueba pregunté «¿Cuánto cuesta dormir en la taberna?». Las notas decían «posada» y la búsqueda literal no encontró nada. Para el chat combino esa búsqueda con otra por significado y, si la pregunta menciona una sesión, recupero también pasajes de esa sesión.
+En una prueba pregunté cuánto costaba dormir en la taberna. En las notas había escrito posada y la búsqueda literal no encontró nada. Para el chat combino la búsqueda por palabras con otra por significado. Si la pregunta menciona una sesión, recupero también pasajes de esa partida.
 
 Con Reciprocal Rank Fusion combino las listas según la posición de cada fragmento. Así evito comparar directamente una puntuación de texto con una distancia entre vectores.
 

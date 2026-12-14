@@ -178,7 +178,19 @@
     font-size: 16px;
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 540px) {
+  .grid {
+    gap: 14px;
+  }
+  .copy {
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+  .card p {
+    font-size: 18px;
+  }
   .card:nth-child(n) {
     grid-column: span 12;
     --screen-height: 44vw;

@@ -68,13 +68,15 @@ caption:
 
 Cuando María llegó al límite del plan gratuito de Notion, montamos nuestro propio recetario vegano. En la cocina dejamos la pantalla encendida con los ingredientes a la vista mientras seguimos los pasos.
 
-El 12 de diciembre de 2026 quise simplificar nuestro plato de kebab. Suelo hacer las patatas en la freidora de aire a 190 °C durante 18 minutos. Si añadía el seitán en los últimos minutos, solo tendría que usar la olla para el arroz. Le pedí a ChatGPT que actualizara la receta.
+Hice la web y el panel de edición con Next.js. Guardo las recetas en PostgreSQL y uso Supabase para gestionar el acceso. Los ingredientes van separados de los pasos, así puedo recalcular las cantidades al cambiar las raciones.
+
+El 12 de diciembre de 2026 quise simplificar nuestro plato de kebab. Suelo hacer las patatas en la freidora de aire a 190 °C durante 18 minutos. Si añadía el seitán al final, solo necesitaba la olla para el arroz.
 
 ## Las patatas eran congeladas
 
-Al leer la propuesta vi que ChatGPT daba por hecho que usábamos patatas frescas. En casa usamos las congeladas de bolsa. Lo aclaré, mantuve los 18 minutos y pedí que aplicara el cambio.
+Le pedí a ChatGPT que actualizara la receta. Al leer la propuesta vi que daba por hecho que usábamos patatas frescas. Usamos las congeladas de bolsa. Lo aclaré, mantuve los 18 minutos y pedí que guardara el cambio.
 
-Conecté el recetario a ChatGPT mediante MCP. Puedo comparar los ingredientes y los pasos antes y después de cada cambio. La simulación del crumble muestra cómo se vería una corrección de 20 a 15 g de azúcar.
+Para editar desde el chat monté un servidor MCP en una función de Supabase. Me enseña qué ingredientes y pasos van a cambiar antes de guardar la receta.
 
 El servidor comprueba que lo que va a guardar coincide con la propuesta. Si cambia una cantidad, exige otra propuesta. Para que el agente espere mi aprobación sigo dependiendo de que respete las instrucciones.
 
@@ -104,13 +106,15 @@ Uso la edición desde ChatGPT con nuestras recetas. Las 29 comprobaciones automa
 
 When María hit the limit on Notion’s free plan, we built our own vegan cookbook. We can keep the screen awake in the kitchen and see the ingredients alongside the steps.
 
-On 12 December 2026 I wanted to simplify our seitan kebab plate. I usually air-fry the chips for 18 minutes at 190 °C. If I added the seitan for the last few minutes, the only thing I’d need a pan for was the rice. I asked ChatGPT to update the recipe.
+I built the site and recipe editor with Next.js. I store recipes in PostgreSQL and use Supabase to manage access. Keeping ingredients separate from the instructions lets me recalculate quantities when I change the serving count.
+
+On 12 December 2026 I wanted to simplify our seitan kebab plate. I usually air-fry the chips for 18 minutes at 190 °C. If I added the seitan for the last few minutes, I’d only need a pan for the rice.
 
 ## We use frozen chips
 
-Reading the proposed edit, I noticed ChatGPT had assumed we were starting with fresh potatoes. We use frozen chips straight from the bag. I corrected that, kept the 18 minutes and asked it to apply the change.
+I asked ChatGPT to update the recipe. Reading the proposed edit, I noticed it assumed we were starting with fresh potatoes. We use frozen chips straight from the bag. I corrected that, kept the 18 minutes and asked it to save the change.
 
-I connected ChatGPT to our cookbook via MCP so I can compare the ingredients and instructions before and after each edit. The crumble simulation shows what I’d see if I cut the sugar from 20 to 15 g.
+To edit recipes in chat, I built an MCP server as a Supabase Edge Function. It shows me which ingredients and steps will change before I save the recipe.
 
 The server checks that the edit matches the proposal. A change in quantity requires a new proposal. I still rely on the agent to follow instructions and wait for my approval.
 

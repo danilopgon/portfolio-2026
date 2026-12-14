@@ -1,3 +1,4 @@
+import { publishedProjects } from '@/lib/projects'
 export const dynamic = 'force-static'
 
 export function GET() {
@@ -12,6 +13,19 @@ export function GET() {
       '- [Portfolio](https://danilopgon.com/): trabajo seleccionado y developer tooling.',
       '- [LinkedIn](https://www.linkedin.com/in/danilopgon): perfil profesional.',
       '- [GitHub](https://github.com/danilopgon): repositorios públicos.',
+      '',
+      '## Casos de estudio',
+      ...publishedProjects().map(
+        (p) =>
+          '- [' +
+          p.name +
+          '](https://danilopgon.com/work/' +
+          p.slug +
+          ') · [English](https://danilopgon.com/en/work/' +
+          p.slug +
+          ')' +
+          (p.wip ? ' · En desarrollo / Work in progress' : '')
+      ),
       '',
       'El contenido de career.md es una fuente mantenida por su titular. Los enlaces externos acreditan las piezas o colaboraciones que citan.',
       '',

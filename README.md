@@ -8,6 +8,16 @@
 
 Stack: Next.js 16 · TypeScript · Tailwind CSS · GSAP · WebGL (shader propio, sin librería)
 
+[Comparativa de Trabajo seleccionado y casos bilingües](docs/spike/README.md)
+
+## Casos de estudio
+
+Cada ficha en [content/work](content/work) contiene frontmatter y dos bloques, `# es` y `# en`. Usa encabezados de nivel dos y párrafos planos. El catálogo valida metadatos, fuentes HTTPS, portada y capítulos. `public` controla la publicación y `featured` el destaque. La portada, las rutas estáticas, career.md, llms.txt y sitemap comparten catálogo. Los archivos del repositorio y public son visibles incluso si la ficha es un borrador.
+
+En ambos idiomas, escribe una frase breve en `teaser` para el mosaico y reserva `summary` para el resumen del caso y la trayectoria. La tarjeta debe explicar qué decisión o problema encontrará el lector al abrirla.
+
+Guarda una captura limpia en `public/images/projects/`, preferiblemente WebP a 1440 × 810 o en vertical para apps móviles. Actualiza `image`, `width`, `height` y el pie bilingüe. El mosaico muestra un recorte y el detalle conserva la captura completa sobre un fondo desenfocado. Evita capturar el navegador o aplicar un segundo marco. Etiqueta los datos ficticios. Las cuatro imágenes heredadas se recortaron de los mockups disponibles.
+
 ## Arrancar
 
 ```bash
@@ -45,15 +55,17 @@ La home conserva su selección breve y ofrece solo un enlace discreto a **Trayec
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # fuentes (Bebas Neue, Source Serif 4, DM Mono), Toaster global
-│   ├── page.tsx
+│   ├── (site)/layout.tsx       # fuentes (Bebas Neue, Source Serif 4, DM Mono), Toaster global
+│   ├── (site)/page.tsx
+│   ├── work/[slug]/page.tsx
+│   ├── en/work/[slug]/page.tsx
 │   ├── globals.css             # tokens de marca y sello de Hallmark
-│   ├── opengraph-image.tsx     # tarjeta para compartir (misma composición que el hero)
+│   ├── (site)/opengraph-image.tsx     # tarjeta para compartir (misma composición que el hero)
 │   ├── career.md/route.ts      # trayectoria completa en Markdown
 │   ├── llms.txt/route.ts       # índice para agentes
 │   ├── sitemap.ts
 │   ├── robots.ts
-│   ├── enlaces/page.tsx        # página de links (bio link)
+│   ├── (site)/enlaces/page.tsx        # página de links (bio link)
 │   └── api/contact/route.ts    # Resend
 ├── assets/
 │   └── og-portrait.png         # retrato en B/N para la tarjeta OG

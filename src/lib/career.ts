@@ -1,3 +1,4 @@
+import { publishedProjects } from './projects'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
@@ -102,6 +103,23 @@ export function getPublicCareerMarkdown(): string {
       '## Trayectoria profesional completa',
       'Las etapas pueden solaparse cuando hubo trabajos o proyectos simultáneos.',
       history,
+      '## Proyectos propios y herramientas seleccionadas',
+      ...publishedProjects().map(
+        (p) =>
+          '### [' +
+          p.name +
+          '](https://danilopgon.com/work/' +
+          p.slug +
+          ')\n\n' +
+          p.summary.es +
+          ' ' +
+          p.role.es +
+          '. ' +
+          p.status.es +
+          ' (' +
+          p.verified +
+          ').'
+      ),
       projects,
       '## Sobre las fuentes',
       'Este perfil lo mantiene Dani López González. Las fechas y puestos se basan en su trayectoria declarada y en su perfil profesional; los enlaces a publicaciones acreditan la autoría o colaboración indicada, no necesariamente todos los detalles de una relación laboral.',

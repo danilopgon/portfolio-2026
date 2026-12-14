@@ -21,6 +21,8 @@ function detectLocale(): Locale {
 }
 
 function readStoredLocale(): Locale {
+  const requested = new URLSearchParams(window.location.search).get('lang')
+  if (requested === 'en' || requested === 'es') return requested
   try {
     const stored = localStorage.getItem('locale')
     if (stored === 'es' || stored === 'en') return stored
@@ -48,6 +50,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   function setLocale(l: Locale) {
     setLocaleState(l)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', l)
+      window.history.replaceState(window.history.state, '', url)
+    }
     try {
       localStorage.setItem('locale', l)
     } catch {

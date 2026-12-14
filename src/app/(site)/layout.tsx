@@ -1,32 +1,12 @@
 import type { Metadata } from 'next'
-import { Bebas_Neue, DM_Mono, Source_Serif_4 } from 'next/font/google'
-import './globals.css'
+import { fonts } from '../fonts'
+import '../globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import CursorDot from '@/components/ui/CursorDot'
 import { Toaster } from '@/components/ui/Toaster'
 import { LanguageProvider } from '@/lib/i18n/context'
 import SkipLink from '@/components/ui/SkipLink'
-
-const bebasNeue = Bebas_Neue({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-bebas',
-  display: 'swap',
-})
-const sourceSerif = Source_Serif_4({
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-})
-const dmMono = DM_Mono({
-  weight: ['300', '400', '500'],
-  subsets: ['latin'],
-  variable: '--font-dm-mono',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://danilopgon.com'),
@@ -66,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${bebasNeue.variable} ${sourceSerif.variable} ${dmMono.variable}`}>
+    <html lang="es" className={fonts}>
       <body>
         <script
           type="application/ld+json"

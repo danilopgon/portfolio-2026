@@ -1,0 +1,46 @@
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--black);
+  color: var(--cream);
+  fill: currentColor;
+  font:
+    16px var(--font-serif),
+    Georgia,
+    serif;
+}
+
+.title {
+  font:
+    30px var(--font-bebas),
+    sans-serif;
+}
+
+.large {
+  font:
+    49px var(--font-bebas),
+    sans-serif;
+}
+
+.accent {
+  fill: var(--coral);
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+}
+
+.guide {
+  fill: none;
+  stroke: var(--dim);
+  stroke-dasharray: 3 3;
+}
+
+.file {
+  font:
+    15px var(--font-dm-mono),
+    monospace;
+}

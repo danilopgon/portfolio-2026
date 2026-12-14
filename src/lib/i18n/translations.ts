@@ -23,7 +23,7 @@ export const translations = {
       taglineBefore: 'Construyo productos de extremo a extremo, desde ',
       taglineHighlight: 'la experiencia de usuario y la arquitectura hasta las APIs y los datos',
       taglineAfter: '. También me ocupo de llevarlos a producción.',
-      cta1: 'Ver trabajo',
+      cta1: 'Ver casos',
       cta2: 'Hablemos',
     },
     about: {
@@ -124,7 +124,7 @@ export const translations = {
       taglineBefore: 'I build products end to end, from ',
       taglineHighlight: 'user experience and architecture to APIs and data',
       taglineAfter: '. I also take them through deployment.',
-      cta1: 'See work',
+      cta1: 'View case studies',
       cta2: "Let's talk",
     },
     about: {

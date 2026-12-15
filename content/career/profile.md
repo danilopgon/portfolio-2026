@@ -8,7 +8,7 @@ Desde octubre de 2026 trabaja en **Tecnología y Personas** en un proyecto del s
 
 ## Enlaces profesionales
 
-- Web: https://danilopgon.com/
+- Web: https://www.danilopgon.com/
 - LinkedIn: https://www.linkedin.com/in/danilopgon
 - GitHub: https://github.com/danilopgon
 

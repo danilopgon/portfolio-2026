@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Infografías de casos'
+  short_description: 'Diseña y comprueba gráficos del portfolio en ES y EN'
+  default_prompt: 'Usa $case-infographics para decidir qué figura ayuda a entender el caso y verificarla en ambos idiomas.'

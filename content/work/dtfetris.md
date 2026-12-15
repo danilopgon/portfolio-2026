@@ -4,7 +4,8 @@ order: 1
 name: DTFetris
 featured: true
 public: true
-verified: '2026-12-13'
+verified: '2026-12-15'
+chapterIds: [order, packing, mcp, png-check, workshop]
 stack: [Rust, Tauri, TypeScript]
 width: 1280
 height: 720
@@ -50,6 +51,9 @@ sources:
   - url: https://github.com/danilopgon/DTFetris/issues/25
     es: 'Validación de la vista'
     en: 'Preview validation'
+  - url: https://github.com/danilopgon/DTFetris/pull/17
+    es: 'Preparación y verificación del pedido de 44 piezas'
+    en: 'Preparing and verifying the 44-piece order'
 title:
   es: 'El pedido de 44 piezas por el que retomé DTFetris'
   en: 'The 44-piece order that got me back to building DTFetris'
@@ -57,8 +61,11 @@ teaser:
   es: 'Una aplicación de escritorio que distribuye los diseños de un pedido en planchas de impresión textil.'
   en: 'A desktop app that arranges artwork on sheets of transfer film for textile printing.'
 summary:
-  es: 'Hice DTFetris para la tienda de ropa laboral de mi madre. Indico qué diseños hay que imprimir y la aplicación los reparte entre las planchas y comprueba que no se solapen.'
-  en: 'I built DTFetris for my mother’s workwear shop. I tell it which designs to print and it lays them out on sheets of transfer film, checking for overlaps.'
+  es: 'Al preparar un pedido de 44 piezas para la tienda de mi madre, vi que varios diseños se solapaban. Retomé DTFetris, encajé todo en una plancha desde el chat y comprobé el PNG con un script independiente.'
+  en: 'Several pieces overlapped when I laid out a 44-piece order for my mum’s shop. I picked up DTFetris again, laid everything out on one sheet through chat and checked the PNG with an independent script.'
+description:
+  es: 'Cómo preparé 44 piezas para impresión DTF con Rust y un servidor MCP local y verifiqué el PNG a 300 ppp.'
+  en: 'How I used Rust and a local MCP server to lay out 44 pieces for DTF printing and verify the 300 dpi PNG.'
 role:
   es: 'Desarrollo del motor de composición y la exportación'
   en: 'Layout engine and export development'
@@ -74,78 +81,58 @@ caption:
 
 ## Colocar los diseños a mano
 
-En El Rincón del Trabajador colocábamos los diseños a mano en Photopea. El 25 de octubre de 2026 tuve que encajar 44 piezas de ocho referencias y dos colores. Había de todo, desde pequeños detalles hasta estampados para la espalda.
+En El Rincón del Trabajador, la tienda de ropa laboral de mi madre, preparábamos las planchas en Photopea. El 25 de octubre de 2026 me tocó colocar 44 piezas de ocho diseños en dos colores, desde pequeños detalles hasta estampados para la espalda.
 
-En mi primera distribución se solapaban varias piezas y no podía mandarla a imprimir. Ese pedido me hizo retomar DTFetris, que había dejado a medias para dedicarme a otros proyectos personales.
-
-Separé el tamaño del archivo en píxeles de las medidas que necesitaba en la prenda. Para cada diseño indico el tamaño máximo en centímetros, el número de copias y si se puede girar.
-
-Cuando el proveedor redujo el ancho útil de 60 a 58 cm, tuve que cambiar el formato de las planchas. En otro encargo, unas piezas finas quedaron demasiado cerca del borde. Desde entonces puedo ajustar por separado el margen y la distancia entre piezas. Los pedidos antiguos se abren con sus medidas originales.
+Al revisar la plancha vi que varias piezas se pisaban. Había dejado DTFetris a medias y acababa de encontrar el pedido con el que quería terminarlo.
 
 ## Antes de abrir otra plancha
 
-Si una pieza solo cabe de lado y el diseño no se puede girar, da igual cuántas planchas abra. Quería saber qué pieza se quedaba fuera y conservar el resto del trabajo.
-
-Descarté rectangle-pack porque tenía que decidir de antemano cuántas planchas usar y, si el pedido no cabía, la biblioteca no me decía qué pieza sobraba.
-
-Adapté MaxRects en Rust para empezar por las piezas más grandes. Para cada copia, el motor busca el hueco más ajustado por su lado corto entre todas las planchas abiertas. Si no encuentra ninguno, abre otra.
-
-El resultado se puede reproducir aunque cambie el orden de entrada. Una pieza bien ajustada puede dejar un hueco inútil más adelante, así que el motor no garantiza el mínimo de planchas.
-
-## Del archivo a la impresión
-
-Antes de generar un PNG por plancha a 300 ppp, compruebo por código las medidas y el giro de cada pieza. La exportación se bloquea si dos piezas se solapan, quedan demasiado juntas o invaden el margen.
-
-Al ampliar un SVG, el espacio transparente alrededor del dibujo podía alterar el tamaño final. Ahora mido el dibujo a mayor resolución al importarlo. Para aplicar la corrección a un archivo antiguo tengo que volver a importarlo.
-
-En la prueba de exportación, cada borde del dibujo quedó a un píxel o menos de su posición prevista en el PNG. También comprobé las medidas sobre el film impreso.
+Para cada diseño indico cuánto puede medir en la prenda, cuántas copias necesito y si puedo girarlo. Adapté [MaxRects en Rust](source:5) para colocar primero las piezas grandes y buscar huecos en todas las planchas antes de abrir otra. Si una pieza ni siquiera cabe en una plancha vacía, puedo ver cuál es y conservar el resto del trabajo.
 
 ## Preparar el pedido desde una conversación
 
-Conecté el motor a un servidor MCP local para poder preparar pedidos desde el chat. Si le paso un logotipo al agente, tiene que preguntarme cuánto debe medir en la prenda.
+Conecté el motor a un servidor MCP local para preparar [el pedido de 44 piezas](source:14) desde el chat. Lo guardé en JSON, lo volví a abrir y probé varias medidas de plancha.
 
-El agente puede guardar el pedido en JSON. Puedo abrirlo en la aplicación de escritorio y revisar las planchas antes de exportarlas.
+Con 3 mm entre piezas me cabía todo en 60 × 86 cm. Al ver la distribución me pareció que iba a costar meter las tijeras. Al ampliar el hueco a 10 mm necesité nueve centímetros más de plancha.
 
-## Revisar el pedido en el taller
+## Del archivo a la impresión
 
-Quiero probar una interfaz web con un taller para ver si la vista previa ayuda a detectar errores de tamaño, cantidad o giro en los pedidos preparados por distintos modelos. Para revisarlos en el navegador, primero tengo que separar el motor de Rust de la aplicación de escritorio.
+La aplicación bloquea la exportación si hay solapes o si alguna pieza invade el margen o la separación que he pedido. Con un script independiente comprobé en el PNG que la tinta quedaba dentro de los huecos previstos para las 44 piezas y que el archivo conservaba la separación y la resolución de 300 ppp.
+
+Para comprobar el tamaño del dibujo usé un SVG de prueba con espacio transparente alrededor. Ahora mido la parte visible a mayor resolución al importarlo. En el PNG de esa prueba, cada borde quedó a un píxel o menos de donde debía estar.
+
+## Cuando cambió el ancho de la plancha
+
+Cuando el proveedor redujo el ancho útil de 60 a 58 cm, tuve que cambiar el formato de las planchas. En otro encargo, unas piezas finas quedaron demasiado cerca del borde. Desde entonces puedo ajustar por separado el margen y la distancia entre piezas. Los pedidos antiguos se abren con sus medidas originales.
+
+En un futuro piloto web quiero probar la vista previa con un taller y ver qué errores de tamaño, cantidad o giro detectan al revisar pedidos preparados por distintos modelos.
 
 # en
 
 ## Laying out the artwork by hand
 
-At El Rincón del Trabajador we arranged the artwork by hand in Photopea. On 25 October 2026 I had to fit 44 pieces across eight product codes and two colours onto transfer sheets. They ranged from tiny details to full back prints.
+At El Rincón del Trabajador, my mum’s workwear shop, we used Photopea to lay out transfer sheets. On 25 October 2026 I had 44 pieces to fit on a sheet. The order covered eight designs in two colours, from tiny details to full back prints.
 
-Some pieces overlapped in the first layout. I couldn’t send it to print. I’d put DTFetris aside for other personal projects, and here I was doing the job I’d wanted to automate.
-
-When I picked it up again, I separated the image size in pixels from the size I needed on the garment. For each design I specify the maximum dimensions in centimetres, the number of copies and whether it can rotate.
-
-When the supplier cut the usable width from 60 to 58 cm, I had to change the sheet format. Some narrow pieces also ended up too close to the edge on one order. I made the margins and gaps adjustable independently. Older jobs still open with their original dimensions.
+When I checked the layout, several pieces overlapped. I’d left DTFetris half-built. Now I had the order I wanted to finish it with.
 
 ## Before opening another sheet
 
-If a piece only fits sideways and the design can’t rotate, opening more sheets won’t help. I wanted to know which piece didn’t fit and keep the rest of the layout.
-
-I ruled out rectangle-pack because it needed a sheet count up front and couldn’t tell me which piece failed to fit.
-
-I adapted MaxRects in Rust to place the largest pieces first. For each copy the engine looks across all open sheets for the tightest fit along the short side. It opens another sheet only when it runs out of options.
-
-Changing the input order produces the same layout. A snug fit now can leave an awkward gap later, so the engine can’t guarantee the fewest possible sheets.
-
-## From file to print
-
-Before writing a 300 dpi PNG for each sheet, the exporter checks each piece’s dimensions and rotation. It stops if pieces overlap, sit too close together or cross the margin.
-
-Transparent padding around an SVG could throw off the final size when I enlarged it. I now measure the artwork at a higher resolution on import. Older files need to be imported again to pick up the fix.
-
-In the export test, each edge of the artwork landed within one pixel of its target in the PNG. I also checked the dimensions on the printed film.
+For each design I set the maximum print size on the garment, the number of copies and whether I can rotate it. I adapted [MaxRects in Rust](source:5) to place the largest pieces first and check every open sheet for space before starting another. If a piece won’t fit even on an empty sheet, I can see which one it is and keep the rest of the layout.
 
 ## Preparing an order in conversation
 
-I connected the engine to a local MCP server so I can prepare orders in chat. If I send the agent a logo, it needs to ask how big the print should be on the garment.
+I connected the engine to a local MCP server so I could prepare [the 44-piece order](source:14) in chat. I saved the job as JSON, reopened it and tried a few sheet sizes.
 
-The agent can save the order as JSON so I can check the sheets in the desktop app before exporting.
+With 3 mm between pieces, everything fitted on a 60 × 86 cm sheet. Looking at the layout, I could barely see room to get the scissors in. Widening the gap to 10 mm took another nine centimetres of film.
 
-## Reviewing the order at the print shop
+## From file to print
 
-I’m planning a web pilot with a print shop to see whether a preview helps catch errors in size, quantity or rotation across orders prepared by different models. To make that review work in a browser, I first need to separate the Rust engine from the desktop app.
+The app blocks export if pieces overlap, cross a margin or sit too close together. I used an independent script to check that the ink stayed within the 44 planned rectangles and that the file preserved the spacing and 300 dpi resolution.
+
+To check the print size, I used a test SVG with transparent padding. I now measure the visible artwork at a higher resolution on import. In that test, each edge of the artwork landed within one pixel of its target in the PNG.
+
+## When the sheet width changed
+
+When the supplier cut the usable width from 60 to 58 cm, I had to change the sheet format. Some narrow pieces also ended up too close to the edge on one order. I made the margins and gaps adjustable independently. Older jobs still open with their original dimensions.
+
+In a future web pilot I want to try the preview with a print shop and see which errors in size, quantity or rotation the team spots when reviewing orders prepared by different models.

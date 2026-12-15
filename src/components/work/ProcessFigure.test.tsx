@@ -1,30 +1,34 @@
-import { render } from '@testing-library/react'
+﻿import { render, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import ProcessFigure from './ProcessFigure'
+import { publishedProjects } from '@/lib/projects'
 
-it.each([
-  [
-    'es',
-    ['Servidor MCP', 'Patatas congeladas', 'Versión desfasada'],
-    ['PostgreSQL', 'identificador', 'se rechaza'],
-  ],
-  [
-    'en',
-    ['MCP server', 'Frozen chips', 'Stale version'],
-    ['PostgreSQL', 'proposal ID', 'rejected'],
-  ],
-] as const)('illustrates the Holy Seitan editing flow in %s', (locale, labels, descriptions) => {
-  const { container } = render(
-    <div>
-      {labels.map((label, step) => (
-        <ProcessFigure key={label} slug="holy-seitan" locale={locale} step={step} />
-      ))}
-    </div>
-  )
-  const figures = container.querySelectorAll('svg')
-  expect(figures).toHaveLength(3)
-  figures.forEach((figure, step) => {
-    expect(figure).toHaveTextContent(labels[step])
-    expect(figure).toHaveAccessibleName(expect.stringContaining(descriptions[step]))
-  })
-})
+it.each(['es', 'en'] as const)(
+  'shows a labelled figure only for the selected chapters in %s',
+  (locale) => {
+    const { container } = render(
+      <>
+        {publishedProjects().flatMap((p) =>
+          p.chapterIds.map((chapter) => {
+            const id = p.slug + '/' + chapter
+            return <ProcessFigure key={id} id={id} locale={locale} />
+          })
+        )}
+      </>
+    )
+    const figures = within(container).getAllByRole('img')
+    expect(figures).toHaveLength(4)
+    const labels =
+      locale === 'es'
+        ? ['tinta', 'versión 2', 'copia anterior', 'Híbrida 13/13']
+        : ['PNG artwork', 'version 2', 'previous forecast', 'Hybrid 13/13']
+    for (const label of labels)
+      expect(
+        figures.some((f) =>
+          f.getAttribute('aria-label')?.toLowerCase().includes(label.toLowerCase())
+        )
+      ).toBe(true)
+    const chart = figures.find((f) => f.textContent?.includes('9 / 13'))!
+    expect(chart).toHaveAccessibleName(/9\/13.*10\/13.*13\/13/)
+  }
+)

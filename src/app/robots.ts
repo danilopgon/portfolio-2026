@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/api',
     },
-    sitemap: 'https://danilopgon.com/sitemap.xml',
+    sitemap: 'https://www.danilopgon.com/sitemap.xml',
   }
 }

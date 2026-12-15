@@ -4,7 +4,8 @@ order: 4
 name: Lazy Lands
 featured: false
 public: true
-verified: '2026-12-13'
+verified: '2026-12-15'
+chapterIds: [port, memory, recovery]
 stack: [Next.js, FastAPI, Supabase]
 width: 1433
 height: 624
@@ -19,9 +20,12 @@ title:
 teaser:
   es: 'La IA propone recuerdos. Quien dirige la partida decide cuáles pasan a la historia.'
   en: 'AI suggests memories. The Dungeon Master decides which ones become part of the story.'
+description:
+  es: 'Lazy Lands ayuda a preparar partidas de Dungeons & Dragons. Revisa las sugerencias de la IA y elige qué recordar para la próxima sesión.'
+  en: 'Plan Dungeons & Dragons sessions with Lazy Lands. Review AI suggestions and choose what your campaign should remember for the next game.'
 summary:
-  es: 'Juego a Dungeons & Dragons y también dirijo partidas. Empecé Lazy Lands para generar aventuras de una sola sesión. Al pasar a campañas de varios meses, necesitaba recordar qué había hecho el grupo y qué seguía pendiente.'
-  en: 'I play Dungeons & Dragons and run games too. I started Lazy Lands as a one-shot generator. Once I expanded it to campaigns lasting months, I needed a way to track what the party had done and what they still owed people.'
+  es: 'Empecé Lazy Lands para generar aventuras de Dungeons & Dragons que pudiera dirigir en una tarde. Al preparar campañas de varios meses, necesitaba recordar qué había prometido el grupo y a quién. Ahora elijo qué recuerdos usará la IA al preparar la próxima sesión.'
+  en: 'I started Lazy Lands to generate Dungeons & Dragons one-shots I could run in an afternoon. Once I started planning months-long campaigns, I needed to keep track of what the party had promised and to whom. I now choose which memories the AI uses to plan the next session.'
 role: { 'es': 'Desarrollo de producto y API', 'en': 'Product and API development' }
 status: { 'es': 'Beta abierta', 'en': 'Open beta' }
 caption: { 'es': 'Vista de campaña en Lazy Lands', 'en': 'Campaign view in Lazy Lands' }
@@ -60,64 +64,48 @@ sources:
 
 # es
 
-## De una aventura a una campaña
+## Una deuda en el puerto
 
 En octubre de 2025 preparaba una partida de Sombras sobre Phandalin. Estaba ajustando los encuentros para seis personajes de nivel tres con las reglas de 2024. Al mes siguiente ya exploraba cómo generar aventuras autoconclusivas.
 
-En junio de 2026 trabajaba en la gestión de campañas, personajes y cronologías. Para preparar la siguiente partida, a veces importaba más una promesa de hacía cuatro sesiones que el resumen de la última.
+Imaginemos una campaña en la que una contrabandista consigue un barco para el grupo. A cambio, los personajes prometen sacar a su hermana de la cárcel. Tengo preparada la fuga, pero los jugadores deciden zarpar esa misma noche.
 
-En una campaña ficticia, una contrabandista consigue un barco para el grupo a cambio de que liberen a su hermana. Cuatro partidas después vuelven al puerto y la hermana sigue en la cárcel.
+Cuatro sesiones después vuelven al puerto. Si mis notas solo dicen que consiguieron un barco, es fácil que se me olvide que la hermana sigue entre rejas.
 
-Si el resumen solo dice que consiguieron un barco, se pierde la deuda.
+## Qué guardo al terminar la partida
 
-## La revisión al terminar la partida
+Para separar mis planes de lo que ocurrió en la mesa, decidí [revisar cada recuerdo que propone la IA](source:1). Puedo aceptarlo, corregirlo o descartarlo. Si la IA da por hecha la fuga, guardo la promesa de liberarla.
 
-Para la primera versión descarté la búsqueda semántica y un grafo de relaciones entre personajes por el trabajo que suponían. En ambos casos alguien tendría que distinguir la fuga que había preparado de lo que ocurrió en la mesa.
+Al preparar la vuelta al puerto, Lazy Lands puede usar esa promesa para sugerirme que la contrabandista espere en el muelle. Hasta que juguemos la escena, se queda en el borrador.
 
-Al terminar la sesión, la IA propone qué guardar. Quien dirige puede aceptar, descartar o corregir cada propuesta. En este ejemplo, cambiaría "liberaron a la hermana" por "prometieron liberarla".
+## Cuando la lista aparece vacía
 
-## De la promesa a la siguiente escena
+La sesión podía guardarse aunque fallara la IA. Al volver a abrirla, veía la misma lista vacía que cuando la IA había revisado las notas y no encontraba nada que destacar.
 
-Con la promesa guardada, Lazy Lands puede sugerir que la contrabandista espere en el muelle. Esa escena solo podrá convertirse en un recuerdo cuando se registre la partida.
+Ahora la pantalla indica si hubo un fallo y puedo [volver a pedir sugerencias](source:2) sin sobrescribir la sesión guardada.
 
-El borrador puede enlazar las propuestas con los recuerdos que las inspiraron. La API rechaza las referencias que no figuran entre los recuerdos activos de esa partida.
-
-## Volver a una partida ya guardada
-
-La sesión podía guardarse aunque fallara la generación de recuerdos. En la pantalla de revisión, un fallo y una partida sin nada que destacar podían dejar la misma lista vacía.
-
-Ahora la pantalla distingue los dos casos y permite volver a pedir sugerencias sin tocar la sesión guardada.
-
-Lazy Lands está en beta abierta. Todavía no sé si revisar las sugerencias lleva menos tiempo que releer las notas. Con Lorekeeper estoy investigando cómo rastrear cuándo cambió un dato entre partidas.
+Lazy Lands está en beta abierta. Aún quiero averiguar si tardo menos en revisar las sugerencias que en releer mis notas. Para rastrear cómo cambió un acuerdo de una sesión a otra, estoy desarrollando [Lorekeeper](case:lorekeeper).
 
 # en
 
-## From one-shots to campaigns
+## A debt at the docks
 
 In October 2025 I was preparing a game of Sombras sobre Phandalin, balancing encounters for six third-level characters under the 2024 rules. By November I was exploring how to generate one-shots.
 
-By June 2026 I was working on campaign management, characters and timelines. A promise made four sessions ago could matter more for planning the next game than a recap of the last session.
+Imagine a campaign where a smuggler gets the party a ship. In return, they promise to break her sister out of jail. I’ve prepped the jailbreak, but the players decide to set sail that very night.
 
-In a fictional campaign, a smuggler gets the party a ship in exchange for her sister’s freedom. Four sessions later they return to port. Her sister is still in jail.
+Four sessions later, they return to port. If my notes only mention the ship, it’s easy to forget that her sister is still behind bars.
 
-A recap that only mentions the ship leaves out the debt.
+## What I keep after a session
 
-## Reviewing the session notes
+To keep my plans separate from what happened at the table, I decided to [review each memory the AI suggests](source:1). I can accept, edit or dismiss it. If the AI treats the jailbreak as a done deal, I edit the entry to record the promise.
 
-I ruled out semantic search and a character relationship graph for the first release because of the work involved. Either way, someone still had to distinguish the planned jailbreak from what happened at the table.
+When I prep the return to port, Lazy Lands can use that promise to suggest opening with the smuggler waiting on the docks. Until we play that scene, it stays in the draft.
 
-At the end of each session, the DM can accept, dismiss or edit each AI suggestion. Here I’d change "they freed her sister" to "they promised to free her".
+## When the list comes back empty
 
-## From a promise to an opening scene
+I could save a session even if the AI failed. When I opened it again, I’d see the same empty list I got when the AI had read my notes and found nothing worth keeping.
 
-With the promise on record, Lazy Lands might suggest opening with the smuggler waiting on the docks. The scene can only become a memory once the game is logged.
+Now the review screen tells me if something went wrong and lets me [request suggestions again](source:2) without overwriting the saved session.
 
-The draft can link a suggestion to the memories behind it. The API rejects references outside the active set it supplied.
-
-## Returning to a saved session
-
-A session could be saved even if memory generation failed. On the review screen, a failure and a session with nothing worth remembering could leave the same empty list.
-
-The screen now distinguishes the two outcomes and lets the DM retry without changing the saved session.
-
-Lazy Lands is in open beta. I still don’t know whether reviewing suggestions takes less time than rereading the notes. In Lorekeeper I’m exploring how to trace a change back to the session where it happened.
+Lazy Lands is in open beta. I still want to find out whether reviewing suggestions takes less time than rereading my notes. To trace how a deal changed from one session to the next, I’m building [Lorekeeper](case:lorekeeper).

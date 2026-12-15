@@ -3,6 +3,11 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Enlaces — Dani López González',
   description: 'Portfolio, GitHub, LinkedIn y otros enlaces de Dani López González.',
+  openGraph: {
+    title: 'Enlaces — Dani López González',
+    url: '/enlaces',
+    description: 'Portfolio, GitHub, LinkedIn y otros enlaces de Dani López González.',
+  },
   alternates: {
     canonical: '/enlaces',
   },

@@ -4,7 +4,8 @@ order: 3
 name: Día de Gachas
 featured: true
 public: true
-verified: '2026-12-13'
+verified: '2026-12-15'
+chapterIds: [score, weather, cache, forecast-update]
 stack: [Angular, NestJS, Railway]
 width: 1420
 height: 794
@@ -70,14 +71,17 @@ teaser:
   es: 'Elige un pueblo y te digo si hace día de gachas según el parte de AEMET.'
   en: 'Pick a town in Spain and get a verdict on whether it’s a good day for gachas.'
 summary:
+  es: 'Hice una web que mira el tiempo para decidir si hoy toca sacar el perol. Separé las consultas de cada pueblo de las descargas de AEMET. Una madrugada fallaron tres actualizaciones seguidas y la web siguió dando el parte con la última copia válida.'
+  en: 'I built a site that checks the weather to see if it’s a good day for gachas. I moved forecast downloads to a separate schedule. When three updates failed overnight, the site kept serving the last valid forecast.'
+description:
   es: 'Elige un pueblo y el paisaje manchego cambia con la previsión de AEMET. Unas pocas reglas deciden si hoy toca sacar el perol.'
   en: 'Pick a town and the skies over La Mancha change with the forecast from Spain’s weather agency, AEMET. A few rules decide whether to get the cooking pot out.'
 role:
   es: 'Desarrollo del buscador, la vista de resultados y la API meteorológica'
   en: 'Development of town search, the results page and the weather API'
 status:
-  es: 'Publicada · Previsiones de AEMET'
-  en: 'Live · Forecasts from AEMET'
+  es: 'Publicada'
+  en: 'Live'
 caption:
   es: 'Vista de la aplicación Día de Gachas'
   en: 'Día de Gachas app preview'
@@ -103,15 +107,15 @@ El botón "Parar el cielo" detiene la animación y recuerda tu elección. Si tie
 
 ## En Madrid sí funcionaba
 
-El 21 de septiembre de 2026 investigué lo que parecía un problema de CORS. Madrid devolvía un 200. Al buscar otros municipios recibía un 502 en unos 200 milisegundos.
+El 21 de septiembre de 2026 [investigué lo que parecía un problema de CORS](source:1). Madrid devolvía un 200. Al buscar otros municipios recibía un 502 en unos 200 milisegundos.
 
-Tenía la previsión de Madrid en caché. Cuando faltaba la de un pueblo, mi API hacía dos peticiones seguidas a AEMET. Eso me llevó a investigar sus límites de uso. Dejé el diagnóstico en la issue #22.
+Tenía la previsión de Madrid en caché. Cuando faltaba la de un pueblo, mi API hacía dos peticiones seguidas a AEMET. Eso me llevó a investigar sus límites de uso.
 
 Separé la consulta del parte de su actualización. Ahora una tarea de Railway descarga cada tres horas la previsión de toda España. Cuando buscas tu pueblo, la API lee la última copia válida.
 
 ## El parte de ayer a las seis de la mañana
 
-Una madrugada fallaron tres actualizaciones seguidas. AEMET seguía entregando el fichero de la tarde anterior. Al pasar la medianoche, la previsión para mañana estaba en el tercer día del fichero, que ya no incluía temperaturas por horas. Mi validador lo rechazaba, aunque la copia anterior todavía servía para consultar el tiempo de hoy.
+Al revisar [los tres fallos de madrugada](source:8) vi que AEMET seguía entregando el fichero de la tarde anterior. Al pasar la medianoche, la previsión para mañana estaba en el tercer día del fichero, que ya no incluía temperaturas por horas. Mi validador lo rechazaba, aunque la copia anterior todavía servía para consultar el tiempo de hoy.
 
 Ahora compruebo primero cuándo elaboró AEMET el parte. Si se repite, conservo la copia y su fecha. Para sustituirla exijo previsiones válidas de hoy y mañana para al menos el 99 % de los municipios del catálogo.
 
@@ -137,15 +141,15 @@ The "Parar el cielo" button freezes the sky and remembers your choice. If your d
 
 ## Madrid worked
 
-On 21 September 2026 I investigated what looked like a CORS issue. Madrid returned HTTP 200. Other towns gave me a 502 in about 200 milliseconds.
+On 21 September 2026 I [investigated what looked like a CORS issue](source:1). Madrid returned HTTP 200. Other towns gave me a 502 in about 200 milliseconds.
 
-I had Madrid’s forecast in the cache. On a cache miss, my API made two consecutive requests to AEMET. That led me to look into the agency’s rate limits. I wrote up the diagnosis in issue #22.
+I had Madrid’s forecast in the cache. On a cache miss, my API made two consecutive requests to AEMET. That led me to look into the agency’s rate limits.
 
 I moved updates out of the request path. A scheduled job on Railway now downloads a nationwide forecast every three hours. When you look up your town, the API reads the last valid copy.
 
 ## Yesterday’s forecast at six in the morning
 
-Three updates failed in a row one night. AEMET kept sending the previous afternoon’s file. After midnight the third day in that file was now tomorrow, and it lacked hourly temperatures. My validator rejected the file. The previous copy still covered today.
+When I checked [the three failed updates](source:8), I found that AEMET kept sending the previous afternoon’s file. After midnight the third day in that file was now tomorrow, and it lacked hourly temperatures. My validator rejected the file. The previous copy still covered today.
 
 I now check when AEMET issued the forecast. If it’s a repeat, I keep the existing copy and its timestamp. A replacement needs valid forecasts for today and tomorrow for at least 99% of the towns in the catalogue.
 

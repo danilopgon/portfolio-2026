@@ -38,4 +38,4 @@ pnpm test:run
 pnpm build
 ```
 
-Tras desplegar, comprobar que `https://danilopgon.com/career.md` responde con `text/markdown`, `https://danilopgon.com/llms.txt` con `text/plain` y que el enlace discreto aparece bajo la experiencia en la home.
+Tras desplegar, comprobar que `https://www.danilopgon.com/career.md` responde con `text/markdown`, `https://www.danilopgon.com/llms.txt` con `text/plain` y que el enlace discreto aparece bajo la experiencia en la home.

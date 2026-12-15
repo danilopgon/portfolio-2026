@@ -5,20 +5,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...publishedProjects().flatMap(({ slug }) => {
       const languages = {
-        es: 'https://danilopgon.com/work/' + slug,
-        en: 'https://danilopgon.com/en/work/' + slug,
+        es: 'https://www.danilopgon.com/work/' + slug,
+        en: 'https://www.danilopgon.com/en/work/' + slug,
       }
       return Object.values(languages).map((url) => ({ url, alternates: { languages } }))
     }),
     {
-      url: 'https://danilopgon.com',
-      lastModified: new Date(),
+      url: 'https://www.danilopgon.com',
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: 'https://danilopgon.com/enlaces',
-      lastModified: new Date(),
+      url: 'https://www.danilopgon.com/enlaces',
       changeFrequency: 'monthly',
       priority: 0.5,
     },

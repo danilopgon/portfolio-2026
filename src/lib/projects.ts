@@ -27,15 +27,59 @@ const project = z
     title: localized,
     teaser: localized,
     summary: localized,
+    description: localized.optional(),
+    chapterIds: z.array(text.regex(/^[a-z][a-z0-9-]*$/)).default([]),
     role: localized,
     status: localized,
     caption: localized,
     chapters: z.object({ es: chapters, en: chapters }),
   })
   .refine((p) => p.chapters.es.length === p.chapters.en.length, 'Translate every chapter')
+  .refine(
+    (p) =>
+      !p.public ||
+      (p.chapterIds.length === p.chapters.es.length &&
+        new Set(p.chapterIds).size === p.chapterIds.length),
+    'Give each published chapter a unique stable anchor'
+  )
+
+export function inlineParts(value: string) {
+  return value.split(/(\[[^\]]+\]\([^)]+\))/g).map((part) => {
+    const link = /^\[([^\]]+)\]\((source:[1-9]\d*|case:[a-z0-9-]+)\)$/.exec(part)
+    if (link) return { label: link[1], target: link[2] }
+    if (/\]\((source|case):|^\[.*\]\(/.test(part)) throw new Error('Invalid project link: ' + part)
+    return { label: part, target: undefined }
+  })
+}
+
+export function plainText(value: string) {
+  return inlineParts(value)
+    .map((part) => part.label)
+    .join('')
+}
+
 export const catalog = z
   .array(project)
   .refine((items) => new Set(items.map((p) => p.slug)).size === items.length, 'Duplicate slug')
+  .superRefine((items, ctx) => {
+    const published = new Set(items.filter((p) => p.public).map((p) => p.slug))
+    for (const p of items) {
+      if (!p.public) continue
+      const targets = (locale: 'es' | 'en') =>
+        [p.summary[locale], ...p.chapters[locale].flatMap((c) => c.paragraphs)]
+          .flatMap(inlineParts)
+          .flatMap((part) => (part.target ? [part.target] : []))
+          .sort()
+      const links = targets('es')
+      if (links.join() !== targets('en').join())
+        ctx.addIssue({ code: 'custom', message: 'Translate links in ' + p.slug })
+      for (const target of links) {
+        const [type, key] = target.split(':')
+        if (type === 'case' ? !published.has(key) : !p.sources[Number(key) - 1])
+          ctx.addIssue({ code: 'custom', message: 'Missing ' + target + ' in ' + p.slug })
+      }
+    }
+  })
 
 function parseChapters(markdown: string) {
   return markdown

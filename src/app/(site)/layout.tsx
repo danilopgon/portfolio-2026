@@ -9,7 +9,7 @@ import { LanguageProvider } from '@/lib/i18n/context'
 import SkipLink from '@/components/ui/SkipLink'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://danilopgon.com'),
+  metadataBase: new URL('https://www.danilopgon.com'),
   title: 'Dani López González — Full-Stack Product Engineer',
   description:
     'Full-Stack Product Engineer con especialización frontend. Angular, React y TypeScript; APIs y backend con .NET/C#, Node.js y Python/FastAPI.',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: 'Dani López González — Full-Stack Product Engineer',
     description:
       'Full-Stack Product Engineer especializado en frontend. Arquitectura, experiencia de usuario, IA aplicada y developer tooling.',
-    url: 'https://danilopgon.com',
+    url: 'https://www.danilopgon.com',
     siteName: 'Dani López González',
     locale: 'es_ES',
     alternateLocale: 'en_US',
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'Dani López González',
-              url: 'https://danilopgon.com',
+              url: 'https://www.danilopgon.com',
               jobTitle: 'Full Stack Product Engineer',
               description:
                 'Full-Stack Product Engineer con especialización frontend. Experiencia de usuario, arquitectura de aplicación, APIs, datos y despliegue.',
@@ -94,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               subjectOf: {
                 '@type': 'CreativeWork',
                 name: 'Trayectoria profesional completa de Dani López González',
-                url: 'https://danilopgon.com/career.md',
+                url: 'https://www.danilopgon.com/career.md',
                 encodingFormat: 'text/markdown',
               },
             }),

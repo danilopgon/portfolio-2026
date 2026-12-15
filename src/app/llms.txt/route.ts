@@ -9,8 +9,8 @@ export function GET() {
       '> Full-Stack Product Engineer especializado en frontend, con trayectoria previa en periodismo, comunicación digital, audiovisual y marketing.',
       '',
       '## Fuentes principales',
-      '- [Perfil y trayectoria profesional completa](https://danilopgon.com/career.md): experiencia laboral, tecnologías, formación y artículos periodísticos firmados.',
-      '- [Portfolio](https://danilopgon.com/): trabajo seleccionado y developer tooling.',
+      '- [Perfil y trayectoria profesional completa](https://www.danilopgon.com/career.md): experiencia laboral, tecnologías, formación y artículos periodísticos firmados.',
+      '- [Portfolio](https://www.danilopgon.com/): trabajo seleccionado y developer tooling.',
       '- [LinkedIn](https://www.linkedin.com/in/danilopgon): perfil profesional.',
       '- [GitHub](https://github.com/danilopgon): repositorios públicos.',
       '',
@@ -19,9 +19,9 @@ export function GET() {
         (p) =>
           '- [' +
           p.name +
-          '](https://danilopgon.com/work/' +
+          '](https://www.danilopgon.com/work/' +
           p.slug +
-          ') · [English](https://danilopgon.com/en/work/' +
+          ') · [English](https://www.danilopgon.com/en/work/' +
           p.slug +
           ')' +
           (p.wip ? ' · En desarrollo / Work in progress' : '')

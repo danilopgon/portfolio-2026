@@ -1,4 +1,4 @@
-import { publishedProjects } from './projects'
+import { plainText, publishedProjects } from './projects'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
@@ -108,10 +108,10 @@ export function getPublicCareerMarkdown(): string {
         (p) =>
           '### [' +
           p.name +
-          '](https://danilopgon.com/work/' +
+          '](https://www.danilopgon.com/work/' +
           p.slug +
           ')\n\n' +
-          p.summary.es +
+          plainText(p.summary.es) +
           ' ' +
           p.role.es +
           '. ' +

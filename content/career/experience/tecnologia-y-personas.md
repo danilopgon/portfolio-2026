@@ -21,21 +21,27 @@ stack:
   - SSE
 highlights:
   es:
-    - Desarrollo full-stack en un proyecto del sector legaltech, con foco en Angular y backend .NET/C#.
-    - Trabajo en una solución con Clean Architecture, DDD y CQRS; entorno de desarrollo orquestado con .NET Aspire.
-    - Integración entre frontend y backend mediante un BFF con YARP, comunicación gRPC con un servicio de IA desacoplado y eventos en tiempo real hacia Angular mediante SSE.
-    - Desarrollo de flujos reutilizables asistidos por IA para contrastar requisitos, recopilar evidencias técnicas e investigar incidencias.
-    - Diagnóstico de incidencias en producción, identificación de problemas de rendimiento y consumo de recursos, definición de tareas de mitigación e implementación de optimizaciones con mejoras cuantificadas en pruebas.
+    - Trabajo en una aplicación de legaltech. Desarrollo el frontend con Angular y el backend con C# y .NET.
+    - Desarrollo flujos reutilizables con IA para contrastar los requisitos con el código, reunir evidencias técnicas e investigar incidencias.
+    - Investigo problemas de rendimiento y consumo de recursos en producción. He contribuido a definir medidas para mitigarlos y he implementado optimizaciones. Las mejoras se han cuantificado en pruebas.
+    - El equipo trabaja con Clean Architecture, DDD y CQRS. Usamos .NET Aspire para orquestar el entorno de desarrollo.
+    - Uno de los componentes en los que trabajo es el Backend for Frontend (BFF) con YARP. La aplicación se comunica por gRPC con un servicio de IA independiente. Angular recibe los resultados en tiempo real mediante SSE.
   en:
-    - Full-stack development on a legaltech project, focusing on Angular and .NET/C# backend work.
-    - Working within a solution using Clean Architecture, DDD and CQRS; development environment orchestrated with .NET Aspire.
-    - Frontend–backend integration through a YARP BFF, gRPC communication with a separate AI service, and real-time events delivered to Angular via SSE.
-    - Development of reusable AI-assisted workflows for requirements verification, technical evidence collection and incident investigation.
-    - Production incident diagnosis, identification of performance and resource usage issues, definition of mitigation tasks and implementation of optimizations with improvements quantified in tests.
+    - I work on a legaltech application, building the frontend with Angular and the backend with C# and .NET.
+    - I build reusable AI workflows to check requirements against code, gather technical evidence and investigate incidents.
+    - I investigate performance and resource usage issues in production. I helped plan fixes and implemented optimizations. The improvements were measured in tests.
+    - The team uses Clean Architecture, DDD and CQRS. We use .NET Aspire to orchestrate the development environment.
+    - I work on several components, including the YARP-based backend for frontend (BFF). The application uses gRPC to communicate with a separate AI service. Angular receives results in real time through SSE.
 ---
 
-Incorporación a un **proyecto del sector legaltech**, con trabajo full-stack y foco en la interfaz **Angular** y el **Backend for Frontend sobre .NET/C#**.
+Dani trabaja en un **proyecto del sector legaltech**. Desarrolla la interfaz con **Angular** y trabaja en el **backend con C# y .NET**. Uno de los componentes en los que interviene es el Backend for Frontend (BFF).
 
-**Contexto técnico del equipo y la solución:** arquitectura con principios de Clean Architecture, Domain-Driven Design (DDD) y CQRS; .NET Aspire para el entorno de desarrollo; YARP en la capa BFF; comunicación gRPC con un servicio de IA desacoplado; y Server-Sent Events (SSE) para transmitir resultados a la interfaz.
+**Aportaciones**
 
-Estas tecnologías describen el contexto del proyecto y el ámbito de incorporación de Dani. No implican que diseñara o implementara personalmente todos esos componentes. Entre sus contribuciones individuales se incluye el desarrollo de flujos reutilizables asistidos por IA para contrastar requisitos, recopilar evidencias técnicas e investigar incidencias. También ha diagnosticado incidencias en producción, identificado problemas de rendimiento y consumo de recursos y contribuido a definir tareas de mitigación a partir de los hallazgos. Ha implementado optimizaciones cuyas mejoras se han cuantificado en pruebas. No se atribuyen resultados de adopción ni reducciones del consumo global en producción sin validar.
+- Desarrolla flujos reutilizables con IA para contrastar los requisitos con el código, reunir evidencias técnicas e investigar incidencias.
+- Ha diagnosticado problemas de rendimiento y consumo de recursos en producción y ha colaborado en la definición de medidas para mitigarlos.
+- Ha implementado optimizaciones cuyas mejoras se han cuantificado en pruebas. Esas cifras no permiten determinar cuánto ha cambiado el consumo global en producción.
+
+**Arquitectura del proyecto**
+
+El equipo trabaja con Clean Architecture, Domain-Driven Design (DDD) y CQRS. Usa .NET Aspire para orquestar el entorno de desarrollo. La solución integra YARP en el BFF y se comunica por gRPC con un servicio de IA independiente. La interfaz recibe los resultados mediante Server-Sent Events (SSE).

@@ -11,24 +11,24 @@ const devData: Record<Locale, Skill[]> = {
     {
       n: '01',
       name: 'Front-end',
-      desc: 'Construyo frontends con Angular, React/Next.js y TypeScript que escalan, se mantienen accesibles y respetan la intención del diseño hasta producción.',
+      desc: 'Desarrollo interfaces accesibles con Angular, React, Next.js y TypeScript. Las preparo para que crezcan con el producto y conserven el diseño al llegar a producción.',
     },
     {
       n: '02',
       name: 'Back-end',
-      desc: 'Diseño APIs y arquitectura de aplicación alrededor de límites de servicio claros, lógica de negocio mantenible, modelos de datos e integraciones. Decido con criterios de producto qué separar, qué simplificar y cómo llevarlo a producción.',
+      desc: 'Diseño las APIs, modelo los datos y defino qué lógica de negocio corresponde a cada servicio. Decido qué separar y qué simplificar según lo que necesite el producto.',
     },
   ],
   en: [
     {
       n: '01',
       name: 'Front-end',
-      desc: 'I build frontends with Angular, React/Next.js and TypeScript that scale, stay accessible and carry design intent into production.',
+      desc: 'I build accessible interfaces with Angular, React, Next.js and TypeScript. I make sure they can grow with the product and stay true to the design in production.',
     },
     {
       n: '02',
       name: 'Back-end',
-      desc: 'I design APIs and application architecture around clear service boundaries, maintainable business logic, data models and integrations. Product needs guide what to separate, what to simplify and how to take it to production.',
+      desc: 'I design APIs, model data and decide which business rules belong in each service. Product needs guide what I split up and what I simplify.',
     },
   ],
 }
@@ -38,7 +38,7 @@ const foundationsData: Record<Locale, Skill[]> = {
     {
       n: '03',
       name: 'UX / UI',
-      desc: 'Traduzco las decisiones de diseño a código sin perder jerarquía, interacción ni accesibilidad durante la implementación.',
+      desc: 'Comparo la interfaz con el diseño original. Reviso la jerarquía visual, cómo responde cada elemento y si es accesible.',
     },
     {
       n: '04',
@@ -48,14 +48,14 @@ const foundationsData: Record<Locale, Skill[]> = {
     {
       n: '05',
       name: 'IA aplicada',
-      desc: 'Diseño flujos asistidos por IA que conectan conocimiento de proyecto, herramientas y criterio técnico para resolver problemas de ingeniería de forma reproducible.',
+      desc: 'Doy a los agentes acceso a las convenciones del proyecto y preparo comprobaciones que pueden repetir en cada revisión.',
     },
   ],
   en: [
     {
       n: '03',
       name: 'UX / UI',
-      desc: 'I translate design decisions into code without losing hierarchy, interaction or accessibility during implementation.',
+      desc: 'I compare the interface with the original design, checking the visual hierarchy, how each element responds and whether it is accessible.',
     },
     {
       n: '04',
@@ -65,7 +65,7 @@ const foundationsData: Record<Locale, Skill[]> = {
     {
       n: '05',
       name: 'Applied AI',
-      desc: 'I design AI-assisted workflows that connect project knowledge, tools and engineering judgment to solve problems in a repeatable way.',
+      desc: 'I build tools that let AI agents look up project conventions and run the same checks in each review.',
     },
   ],
 }

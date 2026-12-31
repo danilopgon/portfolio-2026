@@ -26,4 +26,4 @@ Proyecto de comunicación musical y cultural vinculado a Castilla-La Mancha.
 - Diseño y mantenimiento web en WordPress, redacción para web y SEO.
 - Diseño de identidades, logotipos y material promocional.
 
-**Publicación externa:** [«Un año demostrando que Castilla-La Mancha no está muerta» (elDiario.es, 08/07/2018)](https://www.eldiario.es/castilla-la-mancha/compact-cheese-music/ano-demostrando-castilla-la-mancha-muerta_132_2033829.html) incluye a **Daniel López González** entre las personas autoras y acredita una aportación editorial al proyecto.
+**Publicación externa:** ["Un año demostrando que Castilla-La Mancha no está muerta" (elDiario.es, 08/07/2018)](https://www.eldiario.es/castilla-la-mancha/compact-cheese-music/ano-demostrando-castilla-la-mancha-muerta_132_2033829.html) incluye a **Daniel López González** entre sus autores.

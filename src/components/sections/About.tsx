@@ -30,18 +30,22 @@ export default function About() {
         </RevealOnScroll>
 
         <RevealOnScroll className="px-6 py-12 md:px-12 md:py-16 flex flex-col gap-10" delay={100}>
-          <div>
-            <p className="text-[15px] text-muted mb-3">{t.about.stack}</p>
-            <BalancedChips className="flex flex-wrap gap-1.5">
-              {stack.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[15px] px-2.5 py-1 border border-border text-[var(--dim)]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </BalancedChips>
+          <div className="space-y-6">
+            {stack.map(({ name, technologies }) => (
+              <div key={name}>
+                <h3 className="text-[15px] text-muted mb-3">{name}</h3>
+                <BalancedChips as="ul" aria-label={name} className="flex flex-wrap gap-1.5">
+                  {technologies.map((tag) => (
+                    <li
+                      key={tag}
+                      className="text-[15px] px-2.5 py-1 border border-border text-[var(--dim)]"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </BalancedChips>
+              </div>
+            ))}
           </div>
           <div>
             <p className="text-[15px] text-muted mb-3">{t.about.directContact}</p>

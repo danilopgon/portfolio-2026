@@ -32,16 +32,15 @@ export const translations = {
       p1Before: 'Soy ',
       p1Highlight: 'Full-Stack Product Engineer especializado en frontend',
       p1After:
-        '. Trabajo sobre todo con Angular, React y TypeScript. Convierto los requisitos de producto y diseño en aplicaciones accesibles y fáciles de mantener. También desarrollo servicios y lógica de negocio con .NET/C#, Node.js y Python con FastAPI.',
+        '. Desarrollo interfaces accesibles y fáciles de mantener. En el backend diseño APIs, modelo los datos e implemento la lógica de negocio.',
       p2Before: 'Desde octubre de 2026 trabajo en ',
       p2Highlight: 'Tecnología y Personas',
       p2After:
-        '. Desarrollo software para el sector jurídico con Angular y .NET/C#. En Servinet coordiné el arranque de proyectos Angular y participé en la modernización de aplicaciones. Desarrollé herramientas para revisar código y ayudé a mejorar las pruebas y los procesos de CI/CD.',
+        '. Allí desarrollo software para el sector jurídico con Angular y .NET. En Servinet coordiné el arranque de proyectos Angular, modernicé aplicaciones y trabajé en APIs e integraciones con .NET y Python. Creé herramientas para revisar código y ayudé a mejorar las pruebas y los procesos de CI/CD.',
       p3Before: 'Antes de dedicarme al desarrollo estudié ',
       p3Highlight: 'periodismo',
       p3After:
         ', trabajé en medios digitales y cursé un máster en documental transmedia. Esa etapa todavía marca cómo trabajo: entender el problema antes de construir, estructurar información compleja y pensar en quién va a utilizar el producto.',
-      stack: 'Stack técnico',
       directContact: 'Contacto directo',
       newTab: 'abre en nueva pestaña',
     },
@@ -134,16 +133,15 @@ export const translations = {
       p1Before: "I'm a ",
       p1Highlight: 'Full-Stack Product Engineer specializing in frontend development',
       p1After:
-        '. I work mainly with Angular, React and TypeScript to turn product and design requirements into accessible applications that are easy to maintain. I also build backend services and implement business logic using .NET/C#, Node.js and Python with FastAPI.',
+        '. I build accessible interfaces that are easy to maintain. On the backend, I design APIs, model data and implement business logic.',
       p2Before: 'Since October 2026, I have worked at ',
       p2Highlight: 'Tecnología y Personas',
       p2After:
-        ' on a legal tech project using Angular and .NET/C#. At Servinet, I helped modernize applications and led the setup of new Angular projects. I also helped improve testing and CI/CD and built code review tools.',
+        ' building legal software with Angular and .NET. At Servinet, I led the setup of new Angular projects, modernized applications and worked on APIs and integrations in .NET and Python. I built code review tools and helped improve testing and CI/CD.',
       p3Before: 'Before moving into software development, I studied ',
       p3Highlight: 'journalism',
       p3After:
         ", worked in digital media and completed a master's in transmedia storytelling. That background still shapes how I work: understanding the problem before building, structuring complex information and thinking about the person who will use the product.",
-      stack: 'Tech stack',
       directContact: 'Direct contact',
       newTab: 'opens in new tab',
     },

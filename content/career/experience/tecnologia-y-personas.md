@@ -21,20 +21,20 @@ stack:
   - SSE
 highlights:
   es:
-    - Trabajo en una aplicación de legaltech, sobre todo en la interfaz con Angular y en el Backend for Frontend (BFF) con .NET/C#.
+    - Trabajo en una aplicación de legaltech. Desarrollo el frontend con Angular y el backend con C# y .NET.
     - Desarrollo flujos reutilizables con IA para contrastar los requisitos con el código, reunir evidencias técnicas e investigar incidencias.
     - Investigo problemas de rendimiento y consumo de recursos en producción. He contribuido a definir medidas para mitigarlos y he implementado optimizaciones. Las mejoras se han cuantificado en pruebas.
     - El equipo trabaja con Clean Architecture, DDD y CQRS. Usamos .NET Aspire para orquestar el entorno de desarrollo.
-    - La aplicación usa YARP en el BFF y gRPC para comunicarse con un servicio de IA independiente. Angular recibe los resultados en tiempo real mediante SSE.
+    - Uno de los componentes en los que trabajo es el Backend for Frontend (BFF) con YARP. La aplicación se comunica por gRPC con un servicio de IA independiente. Angular recibe los resultados en tiempo real mediante SSE.
   en:
-    - I work on a legaltech application, primarily on its Angular interface and .NET/C# backend for frontend (BFF).
+    - I work on a legaltech application, building the frontend with Angular and the backend with C# and .NET.
     - I build reusable AI workflows to check requirements against code, gather technical evidence and investigate incidents.
     - I investigate performance and resource usage issues in production. I helped plan fixes and implemented optimizations. The improvements were measured in tests.
     - The team uses Clean Architecture, DDD and CQRS. We use .NET Aspire to orchestrate the development environment.
-    - The application uses YARP in the BFF and gRPC to communicate with a separate AI service. Angular receives results in real time through SSE.
+    - I work on several components, including the YARP-based backend for frontend (BFF). The application uses gRPC to communicate with a separate AI service. Angular receives results in real time through SSE.
 ---
 
-Dani trabaja en un **proyecto del sector legaltech**. Se ocupa principalmente de la interfaz en **Angular** y del **Backend for Frontend (BFF) en .NET/C#**.
+Dani trabaja en un **proyecto del sector legaltech**. Desarrolla la interfaz con **Angular** y trabaja en el **backend con C# y .NET**. Uno de los componentes en los que interviene es el Backend for Frontend (BFF).
 
 **Aportaciones**
 

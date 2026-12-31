@@ -1,6 +1,6 @@
 # Dani López González — Perfil y trayectoria profesional
 
-**Dani López González** es Full-Stack Product Engineer especializado en frontend. Trabaja con **Angular, React, Next.js y TypeScript**. También desarrolla APIs, integraciones y lógica de negocio con **.NET/C#, Node.js, Python y FastAPI**.
+**Dani López González** es Full-Stack Product Engineer especializado en frontend. Desarrolla interfaces accesibles con **Angular, React, Next.js y TypeScript**. En el backend diseña APIs, modela datos e implementa la lógica de negocio y las integraciones con **C# y .NET, Node.js y Python con FastAPI**.
 
 En octubre de 2026 se incorporó a **Tecnología y Personas** para trabajar en un proyecto del sector legaltech. Además de desarrollar la aplicación, crea herramientas con IA para contrastar requisitos, verificar cambios e investigar incidencias en producción. En **Servinet** coordinó la arquitectura y el arranque de proyectos Angular, modernizó aplicaciones empresariales y participó en la mejora de las pruebas y los procesos de CI/CD.
 

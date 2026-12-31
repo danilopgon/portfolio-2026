@@ -20,22 +20,23 @@ export const translations = {
     },
     hero: {
       label: 'Full-Stack Product Engineer | AI Engineering',
-      taglineBefore: 'Construyo productos de extremo a extremo, desde ',
-      taglineHighlight: 'la experiencia de usuario y la arquitectura hasta las APIs y los datos',
-      taglineAfter: '. También me ocupo de llevarlos a producción.',
+      taglineBefore: 'Desarrollo productos ',
+      taglineHighlight: 'de principio a fin',
+      taglineAfter:
+        '. Me ocupo de la experiencia de usuario, la arquitectura, las APIs, los datos y la puesta en producción.',
       cta1: 'Ver casos',
       cta2: 'Hablemos',
     },
     about: {
       title: 'Sobre mí',
       p1Before: 'Soy ',
-      p1Highlight: 'Full-Stack Product Engineer con una fuerte especialización en frontend',
+      p1Highlight: 'Full-Stack Product Engineer especializado en frontend',
       p1After:
-        '. Convierto requisitos de producto y diseño en aplicaciones mantenibles y accesibles. Mi mayor profundidad está en Angular, React y TypeScript. También desarrollo servicios y lógica de negocio con .NET/C#, Node.js y Python/FastAPI.',
+        '. Trabajo sobre todo con Angular, React y TypeScript. Convierto los requisitos de producto y diseño en aplicaciones accesibles y fáciles de mantener. También desarrollo servicios y lógica de negocio con .NET/C#, Node.js y Python con FastAPI.',
       p2Before: 'Desde octubre de 2026 trabajo en ',
       p2Highlight: 'Tecnología y Personas',
       p2After:
-        ' como Full-Stack Product Engineer, con Angular y .NET/C# como stack inicial. Antes, en Servinet, participé en la modernización de aplicaciones, la arquitectura y puesta en marcha de proyectos Angular, y la mejora del testing y CI/CD. También diseñé tooling para procesos concretos de ingeniería con contexto de proyecto, validaciones deterministas y control humano.',
+        '. Desarrollo software para el sector jurídico con Angular y .NET/C#. En Servinet coordiné el arranque de proyectos Angular y participé en la modernización de aplicaciones. Desarrollé herramientas para revisar código y ayudé a mejorar las pruebas y los procesos de CI/CD.',
       p3Before: 'Antes de dedicarme al desarrollo estudié ',
       p3Highlight: 'periodismo',
       p3After:
@@ -121,22 +122,23 @@ export const translations = {
     },
     hero: {
       label: 'Full-Stack Product Engineer | AI Engineering',
-      taglineBefore: 'I build products end to end, from ',
-      taglineHighlight: 'user experience and architecture to APIs and data',
-      taglineAfter: '. I also take them through deployment.',
+      taglineBefore: 'I build products ',
+      taglineHighlight: 'from start to finish',
+      taglineAfter:
+        '. I work on user experience, architecture, APIs and data, and take care of deployment.',
       cta1: 'View case studies',
       cta2: "Let's talk",
     },
     about: {
       title: 'About me',
       p1Before: "I'm a ",
-      p1Highlight: 'Full-Stack Product Engineer with a strong frontend specialization',
+      p1Highlight: 'Full-Stack Product Engineer specializing in frontend development',
       p1After:
-        '. I turn product and design requirements into maintainable, accessible applications. My deepest expertise is in Angular, React and TypeScript. I also build services and business logic with .NET/C#, Node.js and Python/FastAPI.',
+        '. I work mainly with Angular, React and TypeScript to turn product and design requirements into accessible applications that are easy to maintain. I also build backend services and implement business logic using .NET/C#, Node.js and Python with FastAPI.',
       p2Before: 'Since October 2026, I have worked at ',
       p2Highlight: 'Tecnología y Personas',
       p2After:
-        ' as a Full-Stack Product Engineer, initially working with Angular and .NET/C#. Previously, at Servinet, I contributed to application modernization, Angular project architecture and setup, and improvements to testing and CI/CD. I also designed tooling for engineering processes with project context, deterministic checks and human oversight.',
+        ' on a legal tech project using Angular and .NET/C#. At Servinet, I helped modernize applications and led the setup of new Angular projects. I also helped improve testing and CI/CD and built code review tools.',
       p3Before: 'Before moving into software development, I studied ',
       p3Highlight: 'journalism',
       p3After:

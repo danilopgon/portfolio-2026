@@ -18,17 +18,17 @@ stack:
   - Tailwind
 highlights:
   es:
-    - Desarrollo end-to-end de una aplicación de planificación de bodas, desde el concepto hasta producción.
-    - Construcción de interfaces responsivas con React y Tailwind enfocadas en conversión.
-    - Diseño e implementación de backend con Flask para usuarios, proveedores, eventos y lógica de negocio.
-    - Definición del modelo de datos y la arquitectura inicial del sistema.
-    - Despliegue de la infraestructura AWS con Flask en EC2, PostgreSQL en RDS y estáticos en S3 distribuidos mediante CloudFront.
+    - Desarrollé una aplicación para organizar bodas y la llevé a producción.
+    - Creé interfaces adaptables con React y Tailwind. Trabajé con diseño y producto para facilitar la conversión.
+    - Definí el modelo de datos y la arquitectura inicial.
+    - Diseñé e implementé el backend con Flask para gestionar usuarios, proveedores, eventos y reglas de negocio.
+    - Desplegué la aplicación en AWS con Flask en EC2, PostgreSQL en RDS y archivos estáticos en S3 distribuidos por CloudFront.
   en:
-    - End-to-end development of a wedding planning app, from concept to production.
-    - Built responsive interfaces with React and Tailwind focused on conversion.
-    - Designed and implemented the Flask backend for users, vendors, events and business logic.
-    - Defined the data model and initial system architecture.
-    - Deployed AWS infrastructure with Flask on EC2, PostgreSQL on RDS and static assets on S3 distributed through CloudFront.
+    - I developed a wedding planning app from concept to production.
+    - I worked with design and product teams on conversion-focused, responsive interfaces built with React and Tailwind.
+    - I defined the data model and initial architecture.
+    - I designed and built the Flask backend to manage users, vendors, events and business rules.
+    - I deployed the app on AWS with Flask on EC2, PostgreSQL on RDS and static assets on S3 served through CloudFront.
 ---
 
 Desarrollo de una aplicación de planificación de bodas, desde la interfaz hasta la lógica de negocio y el despliegue.

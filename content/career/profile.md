@@ -1,10 +1,10 @@
 # Dani López González — Perfil y trayectoria profesional
 
-**Dani López González** es Full-Stack Product Engineer con especialización en frontend, arquitectura de aplicaciones, desarrollo de producto, IA aplicada y developer tooling. Trabaja con **Angular, React, Next.js y TypeScript**, y también desarrolla APIs, integraciones y lógica de negocio con **.NET/C#, Node.js, Python y FastAPI**.
+**Dani López González** es Full-Stack Product Engineer especializado en frontend. Trabaja con **Angular, React, Next.js y TypeScript**. También desarrolla APIs, integraciones y lógica de negocio con **.NET/C#, Node.js, Python y FastAPI**.
 
-Su trayectoria profesional combina **desarrollo de software** con años previos de trabajo en **periodismo, comunicación digital, redes sociales, producción audiovisual y marketing**. No se trata solo de formación académica: trabajó para proyectos vinculados a RTVE, creó contenidos para medios y firmó artículos periodísticos publicados.
+En octubre de 2026 se incorporó a **Tecnología y Personas** para trabajar en un proyecto del sector legaltech. Además de desarrollar la aplicación, crea herramientas con IA para contrastar requisitos, verificar cambios e investigar incidencias en producción. En **Servinet** coordinó la arquitectura y el arranque de proyectos Angular, modernizó aplicaciones empresariales y participó en la mejora de las pruebas y los procesos de CI/CD.
 
-Desde octubre de 2026 trabaja en **Tecnología y Personas** en un proyecto del sector legaltech, donde combina desarrollo full-stack con la creación de flujos reutilizables asistidos por IA para requisitos, verificación de cambios y diagnóstico de incidencias en producción. También convierte hallazgos técnicos en tareas de mitigación e implementa optimizaciones con mejoras cuantificadas en pruebas. Anteriormente participó en modernización de aplicaciones empresariales, arquitectura frontend, testing, CI/CD y herramientas de ingeniería asistida por IA en Servinet.
+Antes de dedicarse al desarrollo, trabajó en **periodismo, comunicación digital, redes sociales, producción audiovisual y marketing**. Redactó noticias para la web de RTVE y firmó artículos para **Españoles en conflictos**.
 
 ## Enlaces profesionales
 
@@ -16,7 +16,7 @@ Desde octubre de 2026 trabaja en **Tecnología y Personas** en un proyecto del s
 
 - **Frontend y producto:** Angular, React, Next.js, TypeScript, accesibilidad, UX y arquitecturas mantenibles.
 - **Backend e integraciones:** .NET/C#, Node.js, Python/Flask/FastAPI, APIs, modelos de datos e infraestructura.
-- **Ingeniería e IA aplicada:** diseño de tooling y flujos agénticos para requisitos, calidad de software, diagnóstico de incidencias y operaciones; integración de herramientas mediante MCP, recuperación de contexto, validaciones deterministas y supervisión humana.
+- **Ingeniería e IA aplicada:** herramientas para verificar requisitos, revisar código y diagnosticar incidencias. Integra agentes mediante MCP, recupera información del proyecto y combina comprobaciones deterministas con supervisión humana.
 - **Comunicación:** periodismo digital, producción audiovisual, contenidos sociales, SEO y comunicación de marca.
 
 ## Formación
@@ -25,5 +25,3 @@ Desde octubre de 2026 trabaja en **Tecnología y Personas** en un proyecto del s
 - **4Geeks Academy España** — Full Stack Web Developer, 2023.
 - **Universidad Carlos III de Madrid** — Máster Universitario en Documental y Reportaje Periodístico Transmedia, 2019–2020.
 - **Universidad de Castilla-La Mancha** — Grado en Periodismo, 2012–2016.
-
-Las experiencias de comunicación forman parte de su carrera profesional y siguen siendo relevantes para su trabajo con producto, información y personas.

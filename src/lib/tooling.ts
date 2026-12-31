@@ -22,9 +22,9 @@ const featuredData: Record<Locale, Tool> = {
     name: 'ApeReview',
     kind: 'Servidor MCP',
     summary:
-      'Convierte el conocimiento disperso de un proyecto (convenciones, criterios técnicos y aprendizajes de revisiones anteriores) en una base que los agentes pueden consultar antes de responder.',
+      '¿Qué acordó el equipo la última vez que revisó un cambio parecido? Con ApeReview, los agentes pueden consultar esas decisiones y las convenciones del proyecto.',
     detail:
-      'Backend en Python/FastAPI con SQLite + FTS5 para búsqueda full-text, expuesto como servidor MCP y preparado para ingesta dinámica. Así, convenciones, criterios y aprendizajes quedan disponibles como contexto recuperable para nuevas revisiones.',
+      'Construí el servidor MCP con Python y FastAPI. La búsqueda de texto completo usa FTS5 de SQLite. Lo preparé para incorporar nuevas entradas a medida que el equipo documenta sus decisiones.',
     stack: ['Python', 'FastAPI', 'MCP', 'SQLite + FTS5', 'Retrieval'],
   },
   en: {
@@ -32,9 +32,9 @@ const featuredData: Record<Locale, Tool> = {
     name: 'ApeReview',
     kind: 'MCP server',
     summary:
-      "Turns a project's scattered knowledge (conventions, technical criteria and lessons from earlier reviews) into a base agents can query before they answer.",
+      'What did the team agree on the last time it reviewed a similar change? ApeReview lets agents look up those decisions and the conventions the team follows.',
     detail:
-      'Python/FastAPI backend with SQLite + FTS5 for full-text search, exposed as an MCP server and built for dynamic ingestion. This keeps conventions, criteria and lessons available as retrievable context for future reviews.',
+      'I built the MCP server with Python and FastAPI. It uses SQLite FTS5 for full-text search. I designed it to accept new entries as the team documents its decisions.',
     stack: ['Python', 'FastAPI', 'MCP', 'SQLite + FTS5', 'Retrieval'],
   },
 }
@@ -45,19 +45,19 @@ const areasData: Record<Locale, ToolingArea[]> = {
       slug: 'delivery',
       name: 'Requisitos y diseño',
       description:
-        'Diseño flujos que conectan la intención de producto con la implementación, desde contrastar requisitos y criterios de aceptación con el código hasta auditar interfaces frente al diseño.',
+        'Creo herramientas que contrastan el código con los requisitos y los criterios de aceptación. Para revisar la interfaz, comparan sus dimensiones y estilos con los del diseño.',
     },
     {
       slug: 'quality',
       name: 'Calidad de software',
       description:
-        'Construyo herramientas para verificar cambios con criterios reproducibles y evidencias contrastables, combinando, por ejemplo, análisis estático, revisión contextual y comprobaciones de interfaz y APIs.',
+        'Combino el análisis estático con la revisión de los cambios en su contexto. También preparo comprobaciones que el equipo puede repetir en la interfaz y en las APIs.',
     },
     {
       slug: 'operations',
       name: 'Fiabilidad y operaciones',
       description:
-        'Aplico IA al diagnóstico de incidencias en producción y a la mejora de la fiabilidad de sistemas, convirtiendo hallazgos en mitigaciones accionables y validando las mejoras mediante pruebas y evidencias técnicas.',
+        'Uso IA para diagnosticar incidencias en producción. Propongo medidas para reducir su impacto y compruebo si funcionan mediante pruebas y datos técnicos.',
     },
   ],
   en: [
@@ -65,19 +65,19 @@ const areasData: Record<Locale, ToolingArea[]> = {
       slug: 'delivery',
       name: 'Requirements & design',
       description:
-        'I design workflows that connect product intent with implementation, from checking requirements and acceptance criteria against code to auditing interfaces against their designs.',
+        'I build tools to check code against requirements and acceptance criteria. For UI reviews, they compare the dimensions and styles of the interface with the design.',
     },
     {
       slug: 'quality',
       name: 'Software quality',
       description:
-        'I build tools to verify changes against repeatable criteria and verifiable evidence, combining approaches such as static analysis, context-aware reviews and UI and API checks.',
+        'I combine static analysis with a review of each change in context. I also prepare checks the team can repeat against the interface and APIs.',
     },
     {
       slug: 'operations',
       name: 'Reliability & operations',
       description:
-        'I apply AI to production incident diagnosis and system reliability, turning findings into actionable mitigations and validating improvements through tests and technical evidence.',
+        'I use AI to diagnose production incidents. I propose ways to limit their impact, then use tests and technical data to check whether the changes work.',
     },
   ],
 }
